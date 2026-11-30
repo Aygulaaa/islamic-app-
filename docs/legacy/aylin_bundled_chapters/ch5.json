@@ -1,0 +1,434 @@
+{
+  "meta": {
+    "id": "aylin_river_and_well",
+    "title": "The River Remembers",
+    "subtitle": "Aylin and the Page That Floated",
+    "version": "1.1",
+    "language": "en",
+    "genre": [
+      "mystery",
+      "slow-burn drama",
+      "spiritual",
+      "detective"
+    ],
+    "estimated_playtime_minutes": 38,
+    "start_scene": "s16_stakeout"
+  },
+  "stats": {
+    "belief": {
+      "label": "Belief",
+      "description": "Trust in the unseen, in patience, and in meaning beyond what can be measured.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#C9A227"
+    },
+    "skepticism": {
+      "label": "Skepticism",
+      "description": "The habit of asking, testing and refusing easy answers. A strength, not a flaw.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#2E7D9A"
+    },
+    "respect": {
+      "label": "Respect",
+      "description": "How much people trust Aylin to listen before judging.",
+      "min": 0,
+      "max": 100,
+      "start": 30,
+      "color": "#8E4B7A"
+    }
+  },
+  "variables": {
+    "belief": 40,
+    "skepticism": 40,
+    "respect": 30,
+    "bond_idris": 0,
+    "bond_deniz": 0,
+    "actions_left": 2,
+    "done_lab": 0,
+    "done_watch": 0,
+    "done_idris": 0,
+    "clue_paper": 0,
+    "clue_stitch": 0,
+    "clue_night": 0,
+    "clue_witness": 0,
+    "clue_water": 0,
+    "proof": 0,
+    "interpret": "",
+    "nene_reply": "",
+    "idris_tone": "",
+    "zeynep_trust": "",
+    "approach": "",
+    "allies": "",
+    "page_in_place": 1
+  },
+  "characters": {
+    "aylin": {
+      "name": "Aylin",
+      "role": "Paper conservator, 27",
+      "expressions": [
+        "neutral",
+        "thoughtful",
+        "shocked",
+        "tearful",
+        "determined",
+        "smile",
+        "doubtful",
+        "calm"
+      ]
+    },
+    "idris": {
+      "name": "Idris",
+      "role": "Ebru (paper marbling) master and conservator, 31",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "warm",
+        "hurt",
+        "relieved"
+      ]
+    },
+    "deniz": {
+      "name": "Deniz Arslan",
+      "role": "Document examiner for the insurer, agnostic, precise",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "smirk",
+        "impressed",
+        "serious"
+      ]
+    },
+    "haluk": {
+      "name": "Haluk Aras",
+      "role": "The foundation's lawyer, 56",
+      "expressions": [
+        "warm",
+        "neutral",
+        "uneasy",
+        "cornered",
+        "bitter"
+      ]
+    },
+    "zeynep": {
+      "name": "Zeynep",
+      "role": "Night cleaner, 45",
+      "expressions": [
+        "shy",
+        "worried",
+        "steady",
+        "smile"
+      ]
+    }
+  },
+  "backgrounds": [
+    "ebru_workshop_stakeout",
+    "courthouse_steps"
+  ],
+  "scenes": {
+    "s16_stakeout": {
+      "chapter": 5,
+      "chapter_title": "What the River Carried",
+      "background": "ebru_workshop_stakeout",
+      "music": "stakeout_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "9:00 p.m. The workshop at night: racks like bookshelves of weather. Aylin sits in the loft above them, still as the girl on the bank. Below: Idris, Deniz with a camera, and, stepping carefully on the left, Haluk in his blue foundation scarf."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "haluk",
+          "expression": "warm",
+          "text": "A terrible business, Idris. I always said you keep too many sheets. A man could hide anything among a thousand."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "neutral",
+          "text": "We'll start at the first rack and proceed in order."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "haluk",
+          "expression": "uneasy",
+          "text": "Third rack. Between the green sheets. I'd start there."
+        },
+        {
+          "type": "narration",
+          "text": "The workshop goes very quiet. The tulips on the water stop trembling."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "serious",
+          "text": "Funny. The tip said only 'the workshop'. It didn't mention a rack."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "page_in_place",
+              "op": "==",
+              "value": 1
+            }
+          ],
+          "text": "Idris, slowly, as if lifting a sleeping child, raises the green sheets. The page is there."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "page_in_place",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "text": "Idris lifts the green sheets. There is nothing there. Haluk stares at the empty gap as though the river had taken it."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "page_in_place",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "speaker": "haluk",
+          "expression": "cornered",
+          "text": "It was... where did it..."
+        },
+        {
+          "type": "thought",
+          "text": "There. The whole case in one breath. He knew."
+        },
+        {
+          "type": "goto",
+          "scene": "s17_confront"
+        }
+      ]
+    },
+    "s17_confront": {
+      "chapter": 5,
+      "background": "ebru_workshop_stakeout",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Her heartbeat is a hammer. She could stay hidden. Or she could come down the stairs."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "determined",
+          "text": "He knew the rack."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you make the case?",
+          "options": [
+            {
+              "text": "Lay out the paper evidence: brighteners, trimmed margin, cotton thread.",
+              "requires": [
+                {
+                  "var": "clue_paper",
+                  "op": "==",
+                  "value": 1
+                },
+                {
+                  "var": "clue_stitch",
+                  "op": "==",
+                  "value": 1
+                }
+              ],
+              "lock_hint": "You need both paper tests and the stitching clue.",
+              "add": {
+                "skepticism": 4
+              },
+              "set": {
+                "approach": "evidence"
+              },
+              "goto": "s18_confession"
+            },
+            {
+              "text": "Ask Zeynep to step forward. She saw the man, the scarf and the folder.",
+              "requires": [
+                {
+                  "var": "clue_witness",
+                  "op": "==",
+                  "value": 1
+                },
+                {
+                  "var": "respect",
+                  "op": ">=",
+                  "value": 40
+                }
+              ],
+              "lock_hint": "Zeynep must have trusted you, and the room must trust you too (Respect 40).",
+              "add": {
+                "respect": 4
+              },
+              "set": {
+                "approach": "witness"
+              },
+              "goto": "s18_confession"
+            },
+            {
+              "text": "Say nothing more. Let the silence carry it, the way the river carried the basket.",
+              "add": {
+                "belief": 3
+              },
+              "set": {
+                "approach": "slip"
+              },
+              "goto": "s18_confession"
+            }
+          ]
+        }
+      ]
+    },
+    "s18_confession": {
+      "chapter": 5,
+      "background": "ebru_workshop_stakeout",
+      "music": "reveal_theme",
+      "steps": [
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "approach",
+              "op": "==",
+              "value": "evidence"
+            }
+          ],
+          "speaker": "deniz",
+          "expression": "impressed",
+          "text": "Modern paper. A trimmed leaf. A thread that doesn't belong. Haluk, I can show a court each one of those."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "approach",
+              "op": "==",
+              "value": "witness"
+            }
+          ],
+          "speaker": "zeynep",
+          "expression": "steady",
+          "text": "A stiff left knee. Blue scarf. A flat folder. I'm sorry, sir. I'd have told you, if you'd ever asked me."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "approach",
+              "op": "==",
+              "value": "slip"
+            }
+          ],
+          "text": "Nobody speaks. The silence is long enough for the rest of the case to arrive on its own: a key, a scarf, a favourite phrase about hiding things among a thousand."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "haluk",
+          "expression": "bitter",
+          "text": "Do you know what it is to be in debt for ten years, Aylin? The developer owed me a share. The kitchen would have had a plaque. A nice one."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "idris",
+          "expression": "hurt",
+          "text": "You chose my workshop because I would never be believed. A man with ink on his hands and prayer in his evenings. That was your plan."
+        },
+        {
+          "type": "thought",
+          "text": "The most dangerous prejudice isn't shouted. It's built into the plan."
+        },
+        {
+          "type": "goto",
+          "scene": "s19_branch"
+        }
+      ]
+    },
+    "s19_branch": {
+      "chapter": 5,
+      "background": "courthouse_steps",
+      "steps": [
+        {
+          "type": "branch",
+          "cases": [
+            {
+              "if": [
+                {
+                  "var": "approach",
+                  "op": "==",
+                  "value": "slip"
+                },
+                {
+                  "var": "proof",
+                  "op": "<",
+                  "value": 4
+                }
+              ],
+              "goto": "end_appeal"
+            },
+            {
+              "if": [
+                {
+                  "var": "proof",
+                  "op": "<",
+                  "value": 3
+                }
+              ],
+              "goto": "end_appeal"
+            },
+            {
+              "if": [
+                {
+                  "var": "respect",
+                  "op": "<",
+                  "value": 30
+                }
+              ],
+              "goto": "end_lonely"
+            },
+            {
+              "if": [
+                {
+                  "var": "belief",
+                  "op": ">=",
+                  "value": 48
+                },
+                {
+                  "var": "skepticism",
+                  "op": ">=",
+                  "value": 48
+                },
+                {
+                  "var": "respect",
+                  "op": ">=",
+                  "value": 45
+                }
+              ],
+              "goto": "end_both"
+            },
+            {
+              "if": [
+                {
+                  "var": "skepticism",
+                  "op": ">=",
+                  "value": "belief"
+                }
+              ],
+              "goto": "end_evidence"
+            }
+          ],
+          "else": "end_trust"
+        }
+      ]
+    }
+  }
+}

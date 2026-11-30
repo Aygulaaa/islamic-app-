@@ -1,0 +1,54 @@
+{
+  "stories": [
+    {
+      "id": "the_river_remembers",
+      "title": "The River Remembers",
+      "tagline": "A missing maid, a house in the mountains, and a dream that keeps returning.",
+      "description": "Aylin restores old paper for a living. A photograph sent by an unknown hand brings her to a stone manor high in the mountains, where a maid has vanished and everyone says she simply left. Each night a dream carries Aylin into the story of the mother of Musa, peace be upon him, told only as the Quran tells it; each day there is a case to solve. Three episodes, and every choice carries forward.",
+      "genre": "Spiritual mystery",
+      "cover_path": "stories/the_river_remembers/cover.webp",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Given to the Water",
+          "version": 5,
+          "file": "assets/stories/the_river_remembers/ch1.json"
+        },
+        {
+          "number": 2,
+          "title": "Seven Knots",
+          "version": 5,
+          "file": "assets/stories/the_river_remembers/ch2.json"
+        },
+        {
+          "number": 3,
+          "title": "The Return",
+          "version": 4,
+          "file": "assets/stories/the_river_remembers/ch3.json"
+        }
+      ],
+      "wardrobe": {
+        "character": "aylin",
+        "character_name": "Aylin",
+        "default": "burgundy_knit",
+        "outfits": [
+          {
+            "id": "burgundy_knit",
+            "name": "Burgundy Knit",
+            "path": "stories/the_river_remembers/characters/aylin/burgundy_knit.png"
+          },
+          {
+            "id": "tailored_coat",
+            "name": "Tailored Coat",
+            "path": "stories/the_river_remembers/characters/aylin/tailored_coat.png"
+          },
+          {
+            "id": "blossom_satin",
+            "name": "Blossom Satin",
+            "path": "stories/the_river_remembers/characters/aylin/blossom_satin.png"
+          }
+        ]
+      }
+    }
+  ]
+}

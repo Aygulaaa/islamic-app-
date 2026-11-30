@@ -1,0 +1,550 @@
+{
+  "meta": {
+    "id": "aylin_river_and_well",
+    "title": "The River Remembers",
+    "subtitle": "Aylin and the Page That Floated",
+    "version": "1.1",
+    "language": "en",
+    "genre": [
+      "mystery",
+      "slow-burn drama",
+      "spiritual",
+      "detective"
+    ],
+    "estimated_playtime_minutes": 38,
+    "start_scene": "s08_library"
+  },
+  "stats": {
+    "belief": {
+      "label": "Belief",
+      "description": "Trust in the unseen, in patience, and in meaning beyond what can be measured.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#C9A227"
+    },
+    "skepticism": {
+      "label": "Skepticism",
+      "description": "The habit of asking, testing and refusing easy answers. A strength, not a flaw.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#2E7D9A"
+    },
+    "respect": {
+      "label": "Respect",
+      "description": "How much people trust Aylin to listen before judging.",
+      "min": 0,
+      "max": 100,
+      "start": 30,
+      "color": "#8E4B7A"
+    }
+  },
+  "variables": {
+    "belief": 40,
+    "skepticism": 40,
+    "respect": 30,
+    "bond_idris": 0,
+    "bond_deniz": 0,
+    "actions_left": 2,
+    "done_lab": 0,
+    "done_watch": 0,
+    "done_idris": 0,
+    "clue_paper": 0,
+    "clue_stitch": 0,
+    "clue_night": 0,
+    "clue_witness": 0,
+    "clue_water": 0,
+    "proof": 0,
+    "interpret": "",
+    "nene_reply": "",
+    "idris_tone": "",
+    "zeynep_trust": "",
+    "approach": "",
+    "allies": "",
+    "page_in_place": 1
+  },
+  "characters": {
+    "idris": {
+      "name": "Idris",
+      "role": "Ebru (paper marbling) master and conservator, 31",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "warm",
+        "hurt",
+        "relieved"
+      ]
+    },
+    "deniz": {
+      "name": "Deniz Arslan",
+      "role": "Document examiner for the insurer, agnostic, precise",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "smirk",
+        "impressed",
+        "serious"
+      ]
+    },
+    "haluk": {
+      "name": "Haluk Aras",
+      "role": "The foundation's lawyer, 56",
+      "expressions": [
+        "warm",
+        "neutral",
+        "uneasy",
+        "cornered",
+        "bitter"
+      ]
+    }
+  },
+  "backgrounds": [
+    "ebru_workshop_day",
+    "lab_bench",
+    "library_register_lamp",
+    "library_reading_room"
+  ],
+  "scenes": {
+    "inv_idris": {
+      "chapter": 2,
+      "background": "ebru_workshop_day",
+      "music": "workshop_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The ebru workshop smells of ox-gall, wet pigment and cedar. Colour floats on a shallow tray of water; Idris draws a comb through it and the colours become a field of tulips. He lays a sheet of paper on top and lifts the whole garden away."
+        },
+        {
+          "type": "narration",
+          "text": "Behind him, hundreds of marbled sheets dry on racks: a rainbow library of tomorrow's endpapers."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "idris",
+          "expression": "hurt",
+          "text": "Everyone's eyes slid to me the second 'night' and 'key' were in the same sentence."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you ask?",
+          "options": [
+            {
+              "text": "'I'm not here to accuse you. What is your matter, Idris? What do you need people to know?'",
+              "add": {
+                "respect": 4,
+                "belief": 1,
+                "bond_idris": 3,
+                "actions_left": -1
+              },
+              "set": {
+                "idris_tone": "kind",
+                "done_idris": 1
+              },
+              "goto": "inv_idris_b"
+            },
+            {
+              "text": "'Where exactly were you at two in the morning?'",
+              "add": {
+                "respect": -3,
+                "skepticism": 1,
+                "bond_idris": -2,
+                "actions_left": -1
+              },
+              "set": {
+                "idris_tone": "cold",
+                "done_idris": 1
+              },
+              "goto": "inv_idris_b"
+            }
+          ]
+        }
+      ]
+    },
+    "inv_idris_b": {
+      "chapter": 2,
+      "background": "ebru_workshop_day",
+      "steps": [
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "idris_tone",
+              "op": "==",
+              "value": "kind"
+            }
+          ],
+          "speaker": "idris",
+          "expression": "warm",
+          "text": "Thank you for asking it like that. At ten past two I was in the courtyard room, praying the night prayer. I heard the east door. Not the loud brass key. A soft, careful one. And a trolley wheel with a squeak. About twenty minutes later, the door again."
+        },
+        {
+          "type": "effects",
+          "if": [
+            {
+              "var": "idris_tone",
+              "op": "==",
+              "value": "kind"
+            }
+          ],
+          "set": {
+            "clue_night": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Clue found: Someone entered at 2:10 a.m."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "idris_tone",
+              "op": "==",
+              "value": "kind"
+            }
+          ],
+          "text": "He could have said nothing. He chose to trust me with it. That's worth more than the clue."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "idris_tone",
+              "op": "==",
+              "value": "cold"
+            }
+          ],
+          "speaker": "idris",
+          "expression": "guarded",
+          "text": "Praying."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "idris_tone",
+              "op": "==",
+              "value": "cold"
+            }
+          ],
+          "text": "He turns back to his tray. The tulips on the water close like a door."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "idris_tone",
+              "op": "==",
+              "value": "cold"
+            }
+          ],
+          "text": "I asked it like a policeman. He answered like a man who's been asked that way before. I just made myself one more person he has to be careful around."
+        },
+        {
+          "type": "goto",
+          "scene": "s09_hub"
+        }
+      ]
+    },
+    "inv_lab": {
+      "chapter": 2,
+      "background": "lab_bench",
+      "music": "investigation_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Deniz carries a portable UV lamp the way a surgeon carries a scalpel. 'Observe. Don't guess,' he says."
+        },
+        {
+          "type": "narration",
+          "text": "Every real leaf of the register glows a dull, sleepy blue-grey. Page 41 blazes as if it had been washed in modern detergent."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "impressed",
+          "text": "Optical brighteners. Paper made after the 1950s. And the ink has been aged with tea. Whoever did this knew exactly what they were doing."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Clean, cold facts. I'd forgotten how much I like being given something that will not move."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_paper": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Clue found: The page is modern paper"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "guarded",
+          "text": "Do we tell the others right now, or keep this between us?"
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you say?",
+          "options": [
+            {
+              "text": "'Tell everyone. A secret is how rumours start.'",
+              "add": {
+                "respect": 2,
+                "bond_deniz": 2,
+                "actions_left": -1
+              },
+              "set": {
+                "done_lab": 1
+              },
+              "goto": "s09_hub"
+            },
+            {
+              "text": "'Keep it quiet until we repeat the test on another leaf.'",
+              "add": {
+                "skepticism": 3,
+                "bond_deniz": 1,
+                "actions_left": -1
+              },
+              "set": {
+                "done_lab": 1
+              },
+              "goto": "s09_hub"
+            }
+          ]
+        }
+      ]
+    },
+    "inv_watch": {
+      "chapter": 2,
+      "background": "library_register_lamp",
+      "music": "stillness_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "You tell no one what you are doing. You pull up a chair, turn off your phone, and look at the register the way the girl looked at the river: eyes lowered, mind awake."
+        },
+        {
+          "type": "narration",
+          "text": "The first twenty minutes yield nothing. The next twenty yield the shape of the book. At minute fifty-three you notice that the thread holding page 41 is white cotton. Every other leaf is held by linen the colour of weak tea."
+        },
+        {
+          "type": "narration",
+          "text": "And page 41 is a millimetre and a half too short. Someone trimmed it to fit a book it was never part of."
+        },
+        {
+          "type": "thought",
+          "text": "Patience isn't passive. It's the quietest way to be dangerous."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_stitch": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Clue found: Page 41 was sewn in later"
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you hold this knowledge?",
+          "options": [
+            {
+              "text": "Photograph the thread beside a ruler. If it's real, it will survive the camera.",
+              "add": {
+                "skepticism": 3,
+                "actions_left": -1
+              },
+              "set": {
+                "done_watch": 1
+              },
+              "goto": "s09_hub"
+            },
+            {
+              "text": "Let it settle. Trust the stillness that found this, and see what else it surfaces.",
+              "add": {
+                "belief": 3,
+                "respect": 1,
+                "actions_left": -1
+              },
+              "set": {
+                "done_watch": 1
+              },
+              "goto": "s09_hub"
+            }
+          ]
+        }
+      ]
+    },
+    "s08_library": {
+      "chapter": 2,
+      "chapter_title": "Page Forty-One",
+      "background": "library_reading_room",
+      "music": "library_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The Karaman Foundation Library: four hundred years of paper, one leaking skylight, and next door a community kitchen that feeds two hundred people a day in a building given to hungry strangers in 1892. Or so the foundation's register says."
+        },
+        {
+          "type": "narration",
+          "text": "On Friday, a court will read that register to decide whether a developer may buy the building. Aylin has been its paper conservator for two years. This morning three people are waiting beside the vault."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "haluk",
+          "expression": "warm",
+          "text": "Aylin! Thank God. The register comes out for the court on Friday, and our insurer has sent someone. Ah, you haven't met."
+        },
+        {
+          "type": "narration",
+          "text": "Haluk Aras, the foundation's lawyer, is a charming man who takes stairs one foot at a time on the left when he thinks nobody is watching."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "guarded",
+          "text": "Deniz Arslan, document examiner. I don't care what anyone believes about this book. I care what it's made of."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "idris",
+          "expression": "warm",
+          "text": "Idris. I run the ebru workshop next door, and sometimes I mend what Aylin lets me touch."
+        },
+        {
+          "type": "narration",
+          "text": "The register lies open under a lamp. Page 41, the page that settles everything, says the building may be sold if the foundation 'ceases to serve its purpose.' But the stories Aylin grew up with all said the endowment was forever."
+        },
+        {
+          "type": "thought",
+          "text": "Page 41 looks perfect. Too perfect. It lies flat. Old paper never lies flat. Old paper remembers every damp year."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "serious",
+          "text": "Who has keys to the east door?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "haluk",
+          "expression": "neutral",
+          "text": "Me, the caretaker, and Idris. That's all."
+        },
+        {
+          "type": "narration",
+          "text": "Eyes slide toward Idris, as water slides downhill."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "idris",
+          "expression": "guarded",
+          "text": "I was here late on Tuesday. Praying in the courtyard room. I know how that sounds."
+        },
+        {
+          "type": "thought",
+          "text": "The room found someone to suspect before it found a single fact. I've watched that happen to better people."
+        },
+        {
+          "type": "choice",
+          "prompt": "Do you say something?",
+          "options": [
+            {
+              "text": "'Nobody is guilty until the page says so.'",
+              "add": {
+                "respect": 3,
+                "skepticism": 1
+              },
+              "set": {
+                "bond_idris": 1
+              },
+              "goto": "s09_hub"
+            },
+            {
+              "text": "Stay quiet. Watch the room the way the girl watched the bank.",
+              "add": {
+                "skepticism": 2,
+                "belief": 1
+              },
+              "goto": "s09_hub"
+            }
+          ]
+        }
+      ]
+    },
+    "s09_hub": {
+      "chapter": 2,
+      "background": "library_reading_room",
+      "steps": [
+        {
+          "type": "branch",
+          "cases": [
+            {
+              "if": [
+                {
+                  "var": "actions_left",
+                  "op": "<=",
+                  "value": 0
+                }
+              ],
+              "goto": "s10_night"
+            }
+          ],
+          "else": "continue"
+        },
+        {
+          "type": "narration",
+          "text": "There is time for two things before the reading room closes. Choose carefully; Friday is coming."
+        },
+        {
+          "type": "choice",
+          "prompt": "Where do you spend your time?",
+          "options": [
+            {
+              "text": "Test the page with Deniz: UV lamp, fibre analysis.",
+              "requires": [
+                {
+                  "var": "done_lab",
+                  "op": "==",
+                  "value": 0
+                }
+              ],
+              "lock_hint": "Already done.",
+              "goto": "inv_lab"
+            },
+            {
+              "text": "Sit with the register in silence and simply watch it, like the sister on the bank.",
+              "requires": [
+                {
+                  "var": "done_watch",
+                  "op": "==",
+                  "value": 0
+                }
+              ],
+              "lock_hint": "Already done.",
+              "goto": "inv_watch"
+            },
+            {
+              "text": "Find Idris. No one has asked him a real question yet.",
+              "requires": [
+                {
+                  "var": "done_idris",
+                  "op": "==",
+                  "value": 0
+                }
+              ],
+              "lock_hint": "Already done.",
+              "goto": "inv_idris"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

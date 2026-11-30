@@ -1,0 +1,2264 @@
+{
+  "meta": {
+    "id": "aylin_river_ep1",
+    "title": "The River Remembers",
+    "subtitle": "Episode 1: Given to the Water",
+    "version": "5.0",
+    "language": "en",
+    "genre": [
+      "mystery",
+      "slow-burn drama",
+      "spiritual",
+      "detective"
+    ],
+    "estimated_playtime_minutes": 20,
+    "start_scene": "s00_dream_throne",
+    "content_notes": [
+      "Prophets are NEVER shown or voiced. Prophet Musa (peace be upon him) appears only as an infant whose face is never shown, or as an adult figure seen only from behind.",
+      "Dreams follow the Quranic account (28:4-13, 28:20-25). Pharaoh's dream of fire from the east is not in the Quran; it comes from classical tafsir (Ibn Kathir on 28:4-6). Unnamed figures (the mother, the sister, the queen, the man who warns) stay unnamed.",
+      "Every episode begins with a dream. Dreams contain NO player choices; choices happen only in waking life. Inside a dream Aylin reacts emotionally and does not recognise the story.",
+      "Episode 1 dream: Pharaoh's court, the mother, the basket on the river (letting go). Episode 2: the sister follows, the palace, the return (following unseen). Episode 3: the warning, the flight, the well, the invitation (finding a home among strangers).",
+      "One solved case per episode. Ep1: Did Leyla leave? (No - she was taken for the page she found.) Ep2: Who takes the maids? (Agnes - after the clues seem to point at Greta.) Ep3: Where is Leyla? (The sanatorium cellar.)",
+      "Leyla is NOT Aylin's mother. Agnes took Leyla's first child, a son, years ago; Leyla came back to find him and found Agnes's notebook of sales instead.",
+      "Hidden secrets, hinted but never stated: Julian is Agnes's estranged son. Theo is Leyla's lost son, bought by Adrian and raised as his 'nephew'. The 'F.' beside Aylin's birth date in the notebook points to Nene Fatma. Who sent Aylin the photo (in a left-handed hand) is left open: Leyla and Theo are both left-handed.",
+      "Julian and Theo accompany Aylin from the end of the first dinner onward. Romance is gentle and restrained; both are practising Muslims; no confession and no route choice yet.",
+      "The story involves a baby-selling scheme, an abduction, a fire and (in one branch) the death of a young woman from smoke. Nothing is shown graphically.",
+      "Stat rewards: +1 for an ordinary choice, +2 only for a very hard choice. All variables carry over between episodes."
+    ],
+    "setting": {
+      "era": "Present day (mid-2020s)",
+      "place": "Voss Manor, a remote stone house high in unnamed mountains, and an abandoned sanatorium above it. No real city names."
+    },
+    "episode": 1,
+    "episode_title": "Given to the Water"
+  },
+  "engine_spec": {
+    "note_for_developer": "Scenes contain a list of 'steps' executed in order. Any step may have an 'if' (list of conditions, ALL must be true) - if false the step is skipped. Variables and stats share one flat namespace. Stats are clamped to 0..100. Chapters after the dream are titled 'Knot One', 'Knot Two'... - the UI can draw one new knot on a cord in the corner of the screen at each chapter title.",
+    "step_types": {
+      "narration": "{text, [bg], [sfx]} - narrator text box",
+      "dialogue": "{speaker, expression, text} - character speaks, show sprite",
+      "thought": "{text, [tone]} - Aylin's inner voice (tone: neutral | skeptic | faith)",
+      "effects": "{add:{var:+/-n}, set:{var:value}, [toast]} - change variables",
+      "choice": "{prompt, options:[{text, [requires], [lock_hint], [add], [set], goto}]} - options whose 'requires' fail are shown greyed out with lock_hint",
+      "branch": "{cases:[{if:[...], goto}], else} - first matching case wins; else may be a scene id or 'continue'",
+      "goto": "{scene}",
+      "end": "{ending_id, title}"
+    },
+    "condition_format": "{var, op, value} with op in ==, !=, >=, <=, >, <",
+    "ui_hints": {
+      "show_stat_toast_on_add": true,
+      "toast_labels": {
+        "belief": "Belief",
+        "skepticism": "Skepticism",
+        "respect": "Respect",
+        "aff_julian": "Julian",
+        "aff_theo": "Theo",
+        "bond_mira": "Mira",
+        "bond_iris": "Iris",
+        "bond_tobias": "Tobias"
+      },
+      "notebook_unlocks_when_set": [
+        "clue_retied",
+        "clue_key",
+        "clue_ledger",
+        "clue_alibi",
+        "clue_dead",
+        "clue_clinic",
+        "clue_midwife"
+      ],
+      "prologue_scene_style": "s05b_prologue is a cold open for the reader only: Aylin is NOT present and never learns of it. No music, only water and breathing. Short lines, fast. Hard cut to black, 2 seconds of silence, then s06_wake.",
+      "relationships_panel": {
+        "romance": [
+          "aff_julian",
+          "aff_theo"
+        ],
+        "friendship": [
+          "bond_mira",
+          "bond_iris",
+          "bond_tobias"
+        ],
+        "note": "Show hearts for romance and a small knot icon for friendship. In this episode both romance meters grow; no route is chosen yet."
+      },
+      "background_time_of_day": "Backgrounds are time-neutral. Tint them in the engine: 'dawn' (cool grey-blue, low contrast), 'day' (neutral), 'night' (dark blue, warm practical lights glowing). Exceptions that are fixed: maid_room_candle (night), high_pasture_dawn, sanatorium_yard_dawn, sanatorium_fire."
+    },
+    "carry_over": "Save all variables at the end of each episode and load them at the start of the next. If no save exists, use the defaults in 'variables'."
+  },
+  "stats": {
+    "belief": {
+      "label": "Belief",
+      "description": "Trust in the unseen, in patience, and in meaning beyond what can be measured.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#C9A227"
+    },
+    "skepticism": {
+      "label": "Skepticism",
+      "description": "The habit of asking, testing and refusing easy answers. A strength, not a flaw.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#2E7D9A"
+    },
+    "respect": {
+      "label": "Respect",
+      "description": "How much people trust Aylin to listen before judging.",
+      "min": 0,
+      "max": 100,
+      "start": 30,
+      "color": "#8E4B7A"
+    }
+  },
+  "variables": {
+    "belief": 40,
+    "skepticism": 40,
+    "respect": 30,
+    "bond_mira": 0,
+    "bond_iris": 0,
+    "actions_left": 3,
+    "done_knots": 0,
+    "done_ledger": 0,
+    "done_mira": 0,
+    "clue_retied": 0,
+    "clue_key": 0,
+    "clue_ledger": 0,
+    "clue_alibi": 0,
+    "clue_dead": 0,
+    "clue_clinic": 0,
+    "clue_midwife": 0,
+    "proof": 0,
+    "interpret": "",
+    "nene_reply": "",
+    "mira_tone": "",
+    "tobias_trust": "",
+    "approach": "",
+    "allies": "",
+    "adrian_helps": 0,
+    "ending": "",
+    "aff_julian": 0,
+    "aff_theo": 0,
+    "bond_tobias": 0,
+    "route": "",
+    "fire_choice": "",
+    "records_saved": 0,
+    "standoff": "",
+    "mira_alive": 1,
+    "helper": "theo",
+    "done_greta": 0,
+    "greta_trust": "",
+    "clue_sleep": 0,
+    "theo_photo": "",
+    "julian_q": "",
+    "greta_witness": 0,
+    "notebook_found": 0,
+    "done_room": 0,
+    "done_book": 0,
+    "clue_shoes": 0,
+    "clue_date": 0,
+    "page_to_iris": 0,
+    "clue_greta_past": 0,
+    "greta_scene": "",
+    "greta_victim": 0
+  },
+  "characters": {
+    "aylin": {
+      "name": "Aylin",
+      "role": "Paper conservator, 27. A small crescent-shaped birthmark on her left wrist.",
+      "expressions": [
+        "neutral",
+        "thoughtful",
+        "shocked",
+        "tearful",
+        "determined",
+        "smile",
+        "doubtful",
+        "calm",
+        "afraid"
+      ]
+    },
+    "mother": {
+      "name": "The Mother",
+      "role": "Dream. Unnamed, as in the Quran.",
+      "expressions": [
+        "afraid",
+        "steady",
+        "grieving",
+        "relieved"
+      ]
+    },
+    "sister": {
+      "name": "The Girl on the Bank",
+      "role": "Dream. Unnamed.",
+      "expressions": [
+        "neutral",
+        "alert",
+        "innocent"
+      ]
+    },
+    "queen": {
+      "name": "The Lady of the Palace",
+      "role": "Dream. Unnamed.",
+      "expressions": [
+        "neutral",
+        "tender"
+      ]
+    },
+    "servant": {
+      "name": "Servant",
+      "role": "Dream.",
+      "expressions": [
+        "afraid"
+      ]
+    },
+    "stranger": {
+      "name": "The Stranger at the Well",
+      "role": "Dream. NEVER shown from the front; silhouette/back only.",
+      "expressions": [
+        "silhouette"
+      ]
+    },
+    "nene": {
+      "name": "Nene Fatma",
+      "role": "Aylin's grandmother, retired archivist, 74",
+      "expressions": [
+        "neutral",
+        "smile",
+        "wise",
+        "worried"
+      ]
+    },
+    "leyla": {
+      "name": "Leyla",
+      "role": "The missing maid, about 50. Left-handed. In the Episode 1 prologue she appears only as 'A Woman'.",
+      "expressions": [
+        "afraid",
+        "determined",
+        "exhausted",
+        "tearful",
+        "smile"
+      ]
+    },
+    "mira": {
+      "name": "Mira",
+      "role": "Leyla's daughter, a maid at the manor, 19",
+      "expressions": [
+        "shy",
+        "guarded",
+        "angry",
+        "afraid",
+        "tearful",
+        "smile"
+      ]
+    },
+    "adrian": {
+      "name": "Adrian Voss",
+      "role": "Owner of the manor, 63. Almost never home.",
+      "expressions": [
+        "neutral",
+        "cold",
+        "tired",
+        "ashamed"
+      ]
+    },
+    "greta": {
+      "name": "Greta",
+      "role": "Housekeeper, 58",
+      "expressions": [
+        "stern",
+        "guarded",
+        "frightened"
+      ]
+    },
+    "agnes": {
+      "name": "Agnes",
+      "role": "The village midwife, 66. The whole valley calls her a saint.",
+      "expressions": [
+        "warm",
+        "motherly",
+        "neutral",
+        "cold",
+        "cornered"
+      ]
+    },
+    "tobias": {
+      "name": "Old Tobias",
+      "role": "Shepherd who talks to the stars, 81",
+      "expressions": [
+        "neutral",
+        "wise",
+        "sad",
+        "smile"
+      ]
+    },
+    "iris": {
+      "name": "Lt. Iris Calder",
+      "role": "Gendarmerie lieutenant. Precise, agnostic, dry.",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "serious",
+        "impressed",
+        "smirk"
+      ]
+    },
+    "julian": {
+      "name": "Julian Ashford",
+      "role": "Architect restoring the frescoes, 30. Calm, funny, quietly helpful, athletic. Never drinks Agnes's tea.",
+      "appearance": "Blond, short tidy hair, light stubble. Tall, athletic, broad shoulders. Day: cream or oatmeal knit jumper with sleeves pushed up, olive chinos, worn leather trail boots, simple steel watch. Work: canvas apron over a white shirt, paint on the cuffs. Outdoors: navy field jacket. Carries a small wooden prayer-bead string in his pocket.",
+      "expressions": [
+        "smile",
+        "laugh",
+        "thoughtful",
+        "shy",
+        "serious",
+        "worried",
+        "calm"
+      ]
+    },
+    "theo": {
+      "name": "Theo Voss",
+      "role": "Adrian's 'nephew', 26. Rare books and old maps. Charismatic, closed, cryptic. Left-handed.",
+      "appearance": "Dark hair, slightly long, pushed back. Grey eyes, sharp face, lean. Black leather motorcycle jacket over a charcoal roll-neck, dark straight trousers, black boots. One plain silver ring. Dark prayer beads wrapped round his left wrist. Always a small, battered book in his inside pocket.",
+      "expressions": [
+        "cold",
+        "guarded",
+        "hurt",
+        "neutral",
+        "serious",
+        "smile",
+        "smirk",
+        "soft"
+      ]
+    },
+    "driver": {
+      "name": "The Driver",
+      "role": "Agnes's silent helper. One of the two shadows from the prologue.",
+      "expressions": [
+        "silhouette"
+      ]
+    },
+    "pharaoh": {
+      "name": "Pharaoh",
+      "role": "Dream. The king of Egypt. Not a prophet; may be shown and voiced.",
+      "expressions": [
+        "cold",
+        "troubled",
+        "commanding"
+      ]
+    },
+    "haman": {
+      "name": "Haman",
+      "role": "Dream. Pharaoh's minister.",
+      "expressions": [
+        "neutral"
+      ]
+    },
+    "priest": {
+      "name": "The Old Priest",
+      "role": "Dream. Interpreter of dreams.",
+      "expressions": [
+        "afraid"
+      ]
+    },
+    "woman": {
+      "name": "A Woman",
+      "role": "Prologue. The reader does not yet know who she is.",
+      "expressions": [
+        "afraid",
+        "determined"
+      ]
+    }
+  },
+  "backgrounds": [
+    "dream_throne_hall_night",
+    "dream_house_night",
+    "dream_river_dawn",
+    "maid_room_candle",
+    "aylin_bedroom",
+    "manor_corridor",
+    "manor_burned_room",
+    "manor_dining_hall",
+    "manor_archive",
+    "mira_washroom",
+    "manor_fresco_gallery",
+    "manor_library",
+    "manor_exterior"
+  ],
+  "scenes": {
+    "s00_dream_throne": {
+      "chapter": 1,
+      "chapter_title": "The Basket",
+      "background": "dream_throne_hall_night",
+      "music": "dream_theme_low_strings",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Sleep came to Aylin slowly that night, the way the tide comes in over sand: a little at first, then all at once, and then there was no shore at all."
+        },
+        {
+          "type": "narration",
+          "text": "When she could see again, she was standing in a hall so vast that its ceiling was lost in shadow. Columns as thick as ancient trees rose on every side, painted with gods who had the heads of hawks and jackals, their eyes outlined in black and gold. Bronze braziers burned between them, and the smoke hung in the air, heavy and sweet with myrrh."
+        },
+        {
+          "type": "thought",
+          "text": "Where am I?"
+        },
+        {
+          "type": "narration",
+          "text": "At the far end of the hall, on a dais of seven steps, a man sat on a throne of gilded wood. He did not move, and yet the whole room seemed to lean toward him, as grass leans before the wind. Courtiers stood below him in silent rows, and not one of them dared to raise his eyes."
+        },
+        {
+          "type": "narration",
+          "text": "Beside the throne stood a lean man in dark robes, with a face like a closed door. The others called him Haman, and they called him softly."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "pharaoh",
+          "expression": "troubled",
+          "text": "Last night I saw a dream."
+        },
+        {
+          "type": "narration",
+          "text": "His voice was not loud. It had never needed to be."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "pharaoh",
+          "expression": "troubled",
+          "text": "A fire came out of the east, from the direction of Jerusalem. It crossed the desert and fell upon Egypt. It entered the houses of my people and burned them, every one. But the houses of the Children of Israel it did not touch.",
+          "source": "Tafsir Ibn Kathir, on Quran 28:4-6"
+        },
+        {
+          "type": "narration",
+          "text": "A shiver ran along the rows of courtiers. Somewhere a bracelet touched another bracelet, and in that silence the small sound was enormous."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "pharaoh",
+          "expression": "cold",
+          "text": "Tell me what it means."
+        },
+        {
+          "type": "narration",
+          "text": "The priests looked at one another. At last the oldest of them stepped forward, bent almost double, his hands trembling on his staff."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "priest",
+          "expression": "afraid",
+          "text": "Great King... a boy will be born among the Children of Israel. By his hand your kingdom will fall."
+        },
+        {
+          "type": "narration",
+          "text": "For a long moment the Pharaoh said nothing at all. The fire in the braziers cracked and spat."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "pharaoh",
+          "expression": "commanding",
+          "text": "Then no boy shall live among them. Every son they bear, kill him. Let their daughters live.",
+          "source": "Quran 28:4"
+        },
+        {
+          "type": "narration",
+          "text": "Haman bowed his head, and the order left the hall the way an arrow leaves a bow."
+        },
+        {
+          "type": "thought",
+          "text": "No. No, he can't. Somebody stop him..."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin tried to step forward, to shout, to do anything at all, but her feet would not obey her and her voice made no sound. The great hall began to dissolve around her like ink dropped into water."
+        },
+        {
+          "type": "goto",
+          "scene": "s01_dream_house"
+        }
+      ]
+    },
+    "s01_dream_house": {
+      "chapter": 1,
+      "background": "dream_house_night",
+      "music": "dream_theme_low_strings",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Darkness. Then the smell of wet reeds and river mud, and beneath it the faint, sweet smell of milk."
+        },
+        {
+          "type": "narration",
+          "text": "A small house of clay bricks, so low that its ceiling almost brushed Aylin's hair. A single oil lamp burned in a niche in the wall, and its trembling flame made the shadows seem to breathe."
+        },
+        {
+          "type": "narration",
+          "text": "In the corner, a young woman knelt beside a basket woven from river reeds and sealed with pitch. In her arms lay a newborn, wrapped so tightly that only the curve of a small head showed above the cloth, and the dream, gently, would not let Aylin see more."
+        },
+        {
+          "type": "narration",
+          "text": "The woman was singing. Or rather, her lips were shaping a lullaby, but not one sound came out of them. The walls were thin, and outside, the night was full of ears."
+        },
+        {
+          "type": "narration",
+          "text": "Boots in the street. A fist pounding on a neighbour's door. A woman's scream, cut short. And then a silence that was worse than the scream."
+        },
+        {
+          "type": "thought",
+          "text": "Oh Allah. They're coming. They're coming here."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mother",
+          "expression": "afraid",
+          "text": "Hush, my heart. Not a sound. Only breathe."
+        },
+        {
+          "type": "narration",
+          "text": "Then something happened that Aylin would never be able to describe. There was no thunder, no light, no voice that she could hear. The mother simply went still, as if someone were speaking to her from inside her own heart: nurse him, and when you fear for him, cast him into the river. Do not fear, and do not grieve. He will be returned to you, and he will be one of the messengers.",
+          "source": "Quran 28:7"
+        },
+        {
+          "type": "narration",
+          "text": "The mother looked down at the child in her arms. Then at the basket. Then at the child again. Her face did not grow calm. It became something else, something terrible and steady: the face of a person who has been told to step off the edge of a cliff, and has decided to believe that there is ground below."
+        },
+        {
+          "type": "thought",
+          "text": "The river? Her baby, in the river? How can anyone... how can anyone do that?"
+        },
+        {
+          "type": "goto",
+          "scene": "s02_dream_river"
+        }
+      ]
+    },
+    "s02_dream_river": {
+      "chapter": 1,
+      "background": "dream_river_dawn",
+      "music": "dream_theme_water",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Dawn came grey and cold over the river. The mist lay so thick upon the water that the far bank was hardly more than a rumour, a line of palm trees drawn in pencil."
+        },
+        {
+          "type": "narration",
+          "text": "The mother walked down to the water with the basket pressed against her chest. A little girl followed a step behind, trying very hard to look as though she were simply out for a walk."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "sister",
+          "expression": "alert",
+          "text": "Mother, there are people on the other side."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mother",
+          "expression": "steady",
+          "text": "Then we are two women who came for water. Nothing more."
+        },
+        {
+          "type": "narration",
+          "text": "She knelt at the edge, where the reeds grew tall, and lowered the basket until it touched the water. And then her hands would not let go."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin saw everything: the white knuckles, the trembling arms, the lips that were moving again, though what they shaped now was no lullaby."
+        },
+        {
+          "type": "thought",
+          "text": "Oh Allah, protect him. Please, protect him."
+        },
+        {
+          "type": "narration",
+          "text": "Her fingers opened one by one, as if each of them had to be persuaded separately."
+        },
+        {
+          "type": "narration",
+          "text": "The basket did not sink. It turned once on the current, slowly, almost politely, and then the river took it, and it began to drift away into the mist."
+        },
+        {
+          "type": "thought",
+          "text": "Come back. Somebody go after it. Somebody..."
+        },
+        {
+          "type": "narration",
+          "text": "The mother did not move. She knelt on the bank with her empty hands still held out over the water, and the basket grew smaller and smaller, until it was only a dark speck on the grey, and then not even that."
+        },
+        {
+          "type": "narration",
+          "text": "The river began to ripple, and its sound became the sound of rain."
+        },
+        {
+          "type": "goto",
+          "scene": "s05b_prologue"
+        }
+      ]
+    },
+    "s05b_prologue": {
+      "chapter": 1,
+      "chapter_title": "Meanwhile",
+      "background": "maid_room_candle",
+      "music": "none_water_only",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "That same night, rain was falling on the mountains."
+        },
+        {
+          "type": "narration",
+          "text": "In the servants' wing of an old stone manor, in a narrow room at the end of a corridor, a single candle was burning. Beneath the floor, water ran in the darkness through a stone channel older than anyone in the house."
+        },
+        {
+          "type": "narration",
+          "text": "On the bed sat a woman of fifty or so, a grey braid over one shoulder and a maid's apron still tied at her waist. In her lap lay a cord of red wool, and her hands moved over it so quickly that the candlelight could barely follow them."
+        },
+        {
+          "type": "narration",
+          "text": "A knot. Another. Another. Seven small knots, pressed close together like frightened sheep in a pen. Then one large knot, with a little round loop in its heart. Then one more, tied backwards, against the grain, and beside it she worked in a single strand of green wool."
+        },
+        {
+          "type": "narration",
+          "text": "Footsteps on the stairs.",
+          "sfx": "footsteps_stairs"
+        },
+        {
+          "type": "narration",
+          "text": "They were not hurried. That was the worst of it. Whoever was climbing those stairs had all the time in the world."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "woman",
+          "expression": "afraid",
+          "text": "Not yet. Please, not yet."
+        },
+        {
+          "type": "narration",
+          "text": "She bit through the cord, dropped to her knees, and pried up a loose stone in the floor. For a moment she held the necklace over the black, running water, the way one holds something precious for the last time."
+        },
+        {
+          "type": "narration",
+          "text": "Then she let it go."
+        },
+        {
+          "type": "narration",
+          "text": "The stone slid back into place a heartbeat before the door burst open.",
+          "sfx": "door_slam"
+        },
+        {
+          "type": "narration",
+          "text": "A lantern. Two figures in the doorway, their faces swallowed by shadow. The woman rose and opened her mouth to scream, and a hand closed over it, and the scream folded in upon itself and vanished into the stone walls as if it had never been.",
+          "sfx": "muffled_scream"
+        },
+        {
+          "type": "narration",
+          "text": "The candle fell.",
+          "sfx": "candle_hiss"
+        },
+        {
+          "type": "narration",
+          "text": "Darkness."
+        },
+        {
+          "type": "goto",
+          "scene": "s06_wake"
+        }
+      ]
+    },
+    "s06_wake": {
+      "chapter": 1,
+      "background": "aylin_bedroom",
+      "music": "morning_quiet",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Aylin woke with a gasp, the way a swimmer breaks the surface after staying under too long."
+        },
+        {
+          "type": "narration",
+          "text": "A narrow room under the eaves of Voss Manor. She had arrived late last night, after a day of buses and a last stretch of mountain road in a jeep that smelled of diesel and wet dogs, and had fallen asleep almost before she had taken off her boots. Now the grey light of 04:41 lay on the sloping ceiling, and rain ran down the small window in long, crooked lines."
+        },
+        {
+          "type": "narration",
+          "text": "Her cheeks were wet. She touched them in surprise, as if they belonged to someone else."
+        },
+        {
+          "type": "narration",
+          "text": "Only now, awake, did the pieces settle into their places: the throne, the order, the basket among the reeds."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "shocked",
+          "text": "Musa. The mother of Musa, peace be upon him."
+        },
+        {
+          "type": "thought",
+          "text": "I've known that story since I was five. How did I not recognise it while I was there?"
+        },
+        {
+          "type": "narration",
+          "text": "Far below, from the village hidden in the cloud, a thin voice rose and wavered on the wind: the call to the dawn prayer."
+        },
+        {
+          "type": "narration",
+          "text": "She made her ablutions at the little basin in the corner, gasping at the cold of the mountain water, and prayed by the window, facing a sky that was only beginning to turn from black to grey. When she touched her forehead to the floor, the boards smelled of old wood and rain, and for a moment the dream felt very close, as if the river were still running somewhere under the house."
+        },
+        {
+          "type": "narration",
+          "text": "Afterwards, she reached for her bag."
+        },
+        {
+          "type": "narration",
+          "text": "On top of it lay the letter that had brought her here, read so often that its folds had gone soft: an invitation to a heritage summit at Voss Manor. The family archive needed a paper conservator."
+        },
+        {
+          "type": "narration",
+          "text": "And inside the envelope, something that no summit committee had sent. A small square photograph, a polaroid, its white frame yellowed with age. A newborn baby wrapped in a plain grey blanket, one tiny fist free of the cloth. On the baby's left wrist, small and perfectly clear, a crescent-shaped birthmark."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin looked at the photograph. Then at her own wrist. Then at the photograph again."
+        },
+        {
+          "type": "thought",
+          "text": "There are no photos of me as a newborn. Nene always said they were lost when we moved. So who has this one? And why send it now?"
+        },
+        {
+          "type": "narration",
+          "text": "She turned the envelope to the window and looked at the handwriting the way she would look at a damaged manuscript: not reading the words, but reading the hand."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Every line drags a faint smear to the right. The hand passed over wet ink. Left-handed. The letter inside is signed by the secretary, and her signature leans forward, the way a right hand writes. Two different people. One of them didn't want to be named."
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you do before the house wakes up?",
+          "options": [
+            {
+              "text": "Write down every detail of the dream and the envelope.",
+              "add": {
+                "skepticism": 1
+              },
+              "set": {
+                "interpret": "log"
+              },
+              "goto": "s07_nene"
+            },
+            {
+              "text": "Sit a while longer on the prayer mat and ask Allah for guidance.",
+              "add": {
+                "belief": 1
+              },
+              "set": {
+                "interpret": "gift"
+              },
+              "goto": "s07_nene"
+            },
+            {
+              "text": "Call Nene.",
+              "add": {
+                "respect": 1
+              },
+              "set": {
+                "interpret": "nene"
+              },
+              "goto": "s07_nene"
+            }
+          ]
+        }
+      ]
+    },
+    "s07_nene": {
+      "chapter": 1,
+      "background": "aylin_bedroom",
+      "music": "nene_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "There was barely enough signal for one call. Nene Fatma answered on the first ring. She was seventy-four, a retired archivist, and in all her long life she had never once been surprised by a telephone ringing at dawn."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "wise",
+          "text": "You've prayed? Good. Now tell me what's wrong."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "thoughtful",
+          "text": "I had a dream, Nene. About Musa's mother. I was there. I watched her put him in the river."
+        },
+        {
+          "type": "narration",
+          "text": "For a moment her grandmother said nothing. Then, softly, as if she were reading it from a page:"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "wise",
+          "text": "'Do not fear, and do not grieve. We will return him to you.' That is what He told her. She had to put her child in the river before she heard the end of the promise come true."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "interpret",
+              "op": "==",
+              "value": "log"
+            }
+          ],
+          "speaker": "nene",
+          "expression": "smile",
+          "text": "And you wrote it down? Good. Things get lost if you don't."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "interpret",
+              "op": "==",
+              "value": "gift"
+            }
+          ],
+          "speaker": "nene",
+          "expression": "smile",
+          "text": "And you asked Him first. That's the right order."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "neutral",
+          "text": "I'm at the summit now. Voss Manor. I got here last night."
+        },
+        {
+          "type": "narration",
+          "text": "There was a silence on the line. Then, quite distinctly, the clatter of a spoon falling onto a tiled floor."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "doubtful",
+          "text": "Nene?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "worried",
+          "text": "It's nothing. I dropped a spoon."
+        },
+        {
+          "type": "narration",
+          "text": "But her voice had changed. It was the voice of someone standing very still in a dark room, listening for a sound."
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you do?",
+          "options": [
+            {
+              "text": "Ask her what's wrong. You know that voice.",
+              "add": {
+                "skepticism": 1
+              },
+              "set": {
+                "nene_reply": "q"
+              },
+              "goto": "s07_nene_b"
+            },
+            {
+              "text": "Let it go. She'll tell you when she's ready.",
+              "add": {
+                "belief": 1
+              },
+              "set": {
+                "nene_reply": "a"
+              },
+              "goto": "s07_nene_b"
+            }
+          ]
+        }
+      ]
+    },
+    "s07_nene_b": {
+      "chapter": 1,
+      "background": "aylin_bedroom",
+      "steps": [
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "nene_reply",
+              "op": "==",
+              "value": "q"
+            }
+          ],
+          "speaker": "nene",
+          "expression": "worried",
+          "text": "Not over the phone. When you come home, there's something I need to tell you. I should have told you a long time ago."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "nene_reply",
+              "op": "==",
+              "value": "a"
+            }
+          ],
+          "text": "Aylin said nothing. After a moment she heard her grandmother breathe out slowly, like someone who has been granted a little more time."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "nene_reply",
+              "op": "==",
+              "value": "a"
+            }
+          ],
+          "speaker": "nene",
+          "expression": "smile",
+          "text": "Thank you, my dear."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "wise",
+          "text": "Tell me. What stayed with you from the dream?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "thoughtful",
+          "text": "The little girl. Her daughter. She stood on the bank and watched the whole thing, and she didn't make a sound."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "wise",
+          "text": "Then while you're there, be like her. Watch, and don't let anyone see you watching. And remember what that mother did. When she couldn't keep him, she gave him to the water."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "worried",
+          "text": "And Aylin. 'Allah does not burden a soul with more than it can bear.' Whatever you find up there, remember that. And be careful. Those mountains don't like questions."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "worried",
+          "text": "And Aylin... stay away from the old sanatorium."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "doubtful",
+          "text": "What sanatorium?"
+        },
+        {
+          "type": "narration",
+          "text": "The pause on the line was a little too long."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "wise",
+          "text": "There's always an old sanatorium in mountains like those. Just be careful, that's all."
+        },
+        {
+          "type": "goto",
+          "scene": "s08_manor"
+        }
+      ]
+    },
+    "s08_manor": {
+      "chapter": 2,
+      "chapter_title": "The House That Burns Rooms",
+      "background": "manor_corridor",
+      "music": "manor_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "When Aylin came down the narrow stairs an hour later, the rain had almost stopped, and the house was waking around her. She stepped out onto the stone loggia, where the air smelled of wet roses and pine.",
+          "bg": "manor_exterior"
+        },
+        {
+          "type": "narration",
+          "text": "In daylight, Voss Manor looked like something out of an old story: a great house of grey stone clinging to the side of the mountain, two slender towers rising into the cloud, ivy climbing its walls, and a hundred windows still glowing faintly with the lamps of the night. Below it, terraces of tea stepped down into a valley full of mist. Above it there was nothing but rock, and pines, and more cloud.",
+          "bg": "manor_exterior"
+        },
+        {
+          "type": "narration",
+          "text": "The first thing she noticed was the smell of smoke.",
+          "bg": "manor_burned_room"
+        },
+        {
+          "type": "narration",
+          "text": "It led her along a cold passage to the servants' wing, where a tall woman in black stood in a doorway with her arms folded, as if guarding it. A ring of old iron keys hung at her belt."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "greta",
+          "expression": "stern",
+          "text": "A maid left us. Her things were damp and old, so we burned them. That's how it's done here."
+        },
+        {
+          "type": "narration",
+          "text": "Over the woman's shoulder, Aylin saw the room. A charred bed frame. Walls black with soot all the way up to the ceiling. A stone floor, swept clean, and in the middle of it one stone that did not lie quite flat. Beneath it, very faintly, she could hear water running."
+        },
+        {
+          "type": "narration",
+          "text": "Something was wrong with the room. Her mind knew it before she did, the way her fingers knew a forged page before her eyes found the flaw."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Damp things smoulder. They don't burn black to the ceiling. And under the wood smoke there's another smell, sharp and oily. Diesel. Somebody soaked this room before they lit it."
+        },
+        {
+          "type": "thought",
+          "text": "And the housekeeper's hands smell of it too."
+        },
+        {
+          "type": "narration",
+          "text": "A girl of nineteen or so knelt by the far wall, scrubbing soot off the stones with her bare hands. Her eyes were red, and her jaw was set in a way that dared anyone to say a kind word to her. Around her neck hung a cord of red wool, full of knots."
+        },
+        {
+          "type": "thought",
+          "text": "Seven small knots. One tied backwards, beside a thread of green. And four large, clumsy ones near the clasp. Nobody ties a necklace like that to look pretty."
+        },
+        {
+          "type": "goto",
+          "scene": "e1_breakfast"
+        }
+      ]
+    },
+    "e1_breakfast": {
+      "chapter": 2,
+      "background": "manor_dining_hall",
+      "music": "manor_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Breakfast was laid in the long dining hall: bread, white cheese, olives, a samovar breathing quietly at the end of the table. Most of the summit guests were still asleep."
+        },
+        {
+          "type": "narration",
+          "text": "At the far end sat the man who had carried Aylin's equipment case up three flights of stairs the night before, without being asked, and vanished before she could thank him. Blond, broad-shouldered, a sketchbook open beside his plate. Julian Ashford, the architect restoring the frescoes."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "smile",
+          "text": "What have you got in that case? It nearly took my arm off."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "smile",
+          "text": "Sorry. A microscope. And about forty brushes."
+        },
+        {
+          "type": "narration",
+          "text": "He laughed, and then looked down at his sketchbook a little too quickly. When the woman across from him dropped her spoon, he had picked it up and handed it back before anyone else had noticed it fall."
+        },
+        {
+          "type": "narration",
+          "text": "The door opened on a young woman in a dark green jacket, rain on her shoulders, a notebook already in her hand."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "iris",
+          "expression": "guarded",
+          "text": "Lieutenant Calder. The maid's daughter reported her missing this morning. Everyone here keeps telling me she simply left. Maybe. But I've never seen anyone say goodbye by burning their room."
+        },
+        {
+          "type": "thought",
+          "text": "Simply left. In the night. In the rain. Over the mountains."
+        },
+        {
+          "type": "goto",
+          "scene": "e1_dinner"
+        }
+      ]
+    },
+    "e1_dinner": {
+      "chapter": 2,
+      "background": "manor_dining_hall",
+      "music": "manor_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The day passed in introductions and coffee and polite talk about frescoes. It was at dinner that the house began to speak."
+        },
+        {
+          "type": "narration",
+          "text": "The dining hall by candlelight was another room altogether: long, dark, full of moving shadows. Between the soup and the lamb, in lowered voices, the gossip came out."
+        },
+        {
+          "type": "narration",
+          "text": "The missing maid was called Leyla. The girl with the knotted necklace was her daughter, Mira. And Leyla was not the first. In twenty-seven years, seven maids had left this house without saying goodbye to anyone. Strong, healthy, well-fed women, every one of them, the guests whispered, as if that made it stranger."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "adrian",
+          "expression": "cold",
+          "text": "Servants come and go. I'm away eleven months of the year."
+        },
+        {
+          "type": "narration",
+          "text": "Adrian Voss sat at the head of the table, a grey, upright man with manners that had been taught to him very early and never once allowed to slip."
+        },
+        {
+          "type": "narration",
+          "text": "Then the kitchen door opened, and the whole room softened. A small, round woman with grey hair and a basket of linden tea on her arm: Agnes, the village midwife. Half the valley had been born into her hands."
+        },
+        {
+          "type": "narration",
+          "text": "She went round the table pouring tea for everyone, a word for each guest, a hand on each shoulder. When she came to Julian, the teapot stopped in the air for a moment, no longer than a heartbeat."
+        },
+        {
+          "type": "narration",
+          "text": "Julian laid his hand flat over his cup and smiled up at her."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "calm",
+          "text": "No, thank you."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "agnes",
+          "expression": "warm",
+          "text": "Of course, dear."
+        },
+        {
+          "type": "thought",
+          "text": "Everyone else is drinking it. Why not him?"
+        },
+        {
+          "type": "narration",
+          "text": "Outside, the growl of a motorcycle and a spray of gravel. The door opened on a man in a black leather jacket with rain on his shoulders. Dark hair pushed back, a sharp face, eyes the colour of a storm."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "agnes",
+          "expression": "motherly",
+          "text": "Ah, Theo. Mr Voss's nephew, everyone."
+        },
+        {
+          "type": "narration",
+          "text": "At the word 'nephew' something in Theo's face closed like a door. At the head of the table, Adrian Voss looked down at his plate and did not look up again."
+        },
+        {
+          "type": "narration",
+          "text": "Somebody murmured that whenever Theo visited, maids went missing."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "smirk",
+          "text": "And every time I visit, the soup's cold. Funny, that."
+        },
+        {
+          "type": "narration",
+          "text": "Mira was clearing plates. When she leaned over the table, the knotted necklace swung out from her collar."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mira",
+          "expression": "guarded",
+          "text": "It came back in the washing. In the channel, the morning after. Greta found it and gave it to me."
+        },
+        {
+          "type": "narration",
+          "text": "Then she was gone with the plates, and the conversation moved on, and nobody but Aylin seemed to have heard."
+        },
+        {
+          "type": "narration",
+          "text": "Slowly, one after another, the faces around the table turned toward the master of the house. And then toward his nephew."
+        },
+        {
+          "type": "thought",
+          "text": "They've already decided. Nobody has checked a single thing."
+        },
+        {
+          "type": "choice",
+          "prompt": "Do you say anything?",
+          "options": [
+            {
+              "text": "'Nobody is gone until we know where she went.'",
+              "add": {
+                "respect": 1,
+                "bond_mira": 1
+              },
+              "goto": "s08b_team"
+            },
+            {
+              "text": "Say nothing. Watch.",
+              "add": {
+                "skepticism": 1
+              },
+              "goto": "s08b_team"
+            }
+          ]
+        }
+      ]
+    },
+    "s08b_team": {
+      "chapter": 2,
+      "background": "manor_corridor",
+      "music": "evening_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "After dinner, in the long corridor where the candles had already burned low, Aylin found she was not walking alone."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "calm",
+          "text": "You looked at that burned room the way my old professor looked at a cracked arch. You're going to dig into this, aren't you."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "determined",
+          "text": "Someone soaked that room in diesel before they lit it."
+        },
+        {
+          "type": "narration",
+          "text": "He did not laugh, and he did not argue. He only nodded, as if she had told him the time."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "smile",
+          "text": "Then you'll need someone to hold the ladder."
+        },
+        {
+          "type": "narration",
+          "text": "A voice came out of the shadow of a doorway, low and unhurried."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "smirk",
+          "text": "And someone who knows which doors in this house are locked. And why."
+        },
+        {
+          "type": "narration",
+          "text": "Theo stepped into the candlelight. The two men looked at each other for a long moment, the way two dogs look at each other across a yard, and neither of them looked away first."
+        },
+        {
+          "type": "thought",
+          "text": "One of them won't drink the midwife's tea. The other one flinches when he's called a nephew. I don't trust either of them yet."
+        },
+        {
+          "type": "thought",
+          "tone": "faith",
+          "text": "But something in me says I'll need them both."
+        },
+        {
+          "type": "goto",
+          "scene": "e1_hub"
+        }
+      ]
+    },
+    "e1_hub": {
+      "chapter": 2,
+      "background": "manor_corridor",
+      "steps": [
+        {
+          "type": "branch",
+          "cases": [
+            {
+              "if": [
+                {
+                  "var": "actions_left",
+                  "op": "<=",
+                  "value": 0
+                }
+              ],
+              "goto": "e1_threat"
+            }
+          ],
+          "else": "continue"
+        },
+        {
+          "type": "narration",
+          "text": "The summit would not properly begin until the day after tomorrow. Until then, Aylin's time was her own. Enough for three things, if she chose them well."
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you do?",
+          "options": [
+            {
+              "text": "Look at the burned room properly. Theo says he can open it.",
+              "requires": [
+                {
+                  "var": "done_room",
+                  "op": "==",
+                  "value": 0
+                }
+              ],
+              "lock_hint": "Already done.",
+              "goto": "e1_room"
+            },
+            {
+              "text": "Ask Julian to help you find the servants' book.",
+              "requires": [
+                {
+                  "var": "done_book",
+                  "op": "==",
+                  "value": 0
+                }
+              ],
+              "lock_hint": "Already done.",
+              "goto": "e1_book"
+            },
+            {
+              "text": "Talk to Mira about the night her mother disappeared.",
+              "requires": [
+                {
+                  "var": "done_mira",
+                  "op": "==",
+                  "value": 0
+                }
+              ],
+              "lock_hint": "Already done.",
+              "goto": "inv_mira"
+            },
+            {
+              "text": "Find Greta, the housekeeper.",
+              "requires": [
+                {
+                  "var": "done_greta",
+                  "op": "==",
+                  "value": 0
+                }
+              ],
+              "lock_hint": "Already done.",
+              "goto": "inv_greta"
+            }
+          ]
+        }
+      ]
+    },
+    "e1_room": {
+      "chapter": 2,
+      "background": "manor_burned_room",
+      "music": "investigation_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Greta had locked the burned room. Theo crouched in front of the door, took a thin bent wire from his jacket, and opened the lock in less time than it would have taken to find the key."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "doubtful",
+          "text": "Where did you learn that?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "smirk",
+          "text": "Old books come in old boxes. Old boxes lose their keys."
+        },
+        {
+          "type": "narration",
+          "text": "Inside, the smell of diesel was still sharp under the smell of ash. Aylin moved slowly, the way she moved through a damaged archive: touching nothing until she had looked at everything."
+        },
+        {
+          "type": "narration",
+          "text": "Under the charred bed frame, pushed back against the wall where the fire had not reached them, stood a pair of women's shoes. Worn, mended, carefully polished. Beside them, folded small, a woollen shawl."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "The path down from this house is three hours of mud and stone. Nobody leaves on foot in the rain, at night, without her shoes. And nobody who means to leave forever leaves her only shawl folded under the bed."
+        },
+        {
+          "type": "thought",
+          "text": "She didn't leave. She was taken."
+        },
+        {
+          "type": "narration",
+          "text": "When she stood up, Theo was kneeling by the door, retying a bootlace. He tied it the way she had never seen anyone tie a lace, left over right, quickly, without looking. Then he saw her watching, and stood."
+        },
+        {
+          "type": "narration",
+          "text": "In the middle of the floor lay the stone that did not sit flat. Aylin put her palm on it. It was cold, and very faintly, through it, she could feel the water moving."
+        },
+        {
+          "type": "narration",
+          "text": "Footsteps in the corridor. Greta's keys. Theo pulled the door shut, and the lock clicked, and they walked away as if they had only been passing."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_shoes": 1,
+            "done_room": 1
+          },
+          "add": {
+            "proof": 1,
+            "actions_left": -1
+          },
+          "toast": "Clue: Leyla's shoes are still in the room"
+        },
+        {
+          "type": "goto",
+          "scene": "e1_hub"
+        }
+      ]
+    },
+    "e1_book": {
+      "chapter": 2,
+      "background": "manor_archive",
+      "music": "stillness_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The archive was a long attic under the roof, cold as a church, with a single dusty window at one end. Account books stood on the shelves in their hundreds, bound in leather gone soft and brown as old apples. Julian held the ladder and passed the heavy volumes down to her one by one, sneezing at the dust and apologising to each book."
+        },
+        {
+          "type": "narration",
+          "text": "The servants' book was the newest of them, written in Greta's small, upright hand. The last line read: 'Leyla. Left of her own accord.'"
+        },
+        {
+          "type": "narration",
+          "text": "The ink was black and glossy. Every other line on the page had faded to brown."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Written today. Or yesterday. Not on the night she left."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin switched on her phone torch and laid it almost flat on the page, so that the light ran across the paper instead of down onto it. Under the glossy new words the surface of the paper was rough and furred, as if it had been scraped with a blade. And in the scraped place, faint as the print of a finger on glass, the ghost of another word: 'Missing'."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "serious",
+          "text": "Someone wrote the truth first. Then changed their mind."
+        },
+        {
+          "type": "narration",
+          "text": "A few lines higher, an older note in the same hand: 'Leyla asks again to be given the library to clean. Granted.'"
+        },
+        {
+          "type": "thought",
+          "text": "The library. Why the library, of all the rooms in this house?"
+        },
+        {
+          "type": "narration",
+          "text": "When she turned to hand the book back, Julian's leather folder had slipped open on the table. Among the drawings of frescoes lay a set of old architectural plans: a long building with many small rooms. Across the top, in faded ink: 'Sanatorium. 1931.'"
+        },
+        {
+          "type": "narration",
+          "text": "Julian closed the folder without a word, and smiled, and asked whether she wanted tea from the kitchen. He did not explain. She did not ask."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_date": 1,
+            "done_book": 1
+          },
+          "add": {
+            "proof": 1,
+            "actions_left": -1
+          },
+          "toast": "Clue: 'Missing' was scraped out and replaced"
+        },
+        {
+          "type": "goto",
+          "scene": "e1_hub"
+        }
+      ]
+    },
+    "inv_mira": {
+      "chapter": 2,
+      "background": "mira_washroom",
+      "music": "workshop_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Mira was in the washroom, wringing sheets over a stone trough. The same channel ran through the floor here, and the sound of the water filled the low, damp room."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mira",
+          "expression": "angry",
+          "text": "Everyone keeps telling me she'll come back. Nobody asks me anything. Like I'm a child."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you start?",
+          "options": [
+            {
+              "text": "Take the other end of the sheet and help her wring it. Then ask what's troubling her.",
+              "add": {
+                "respect": 1,
+                "bond_mira": 1,
+                "actions_left": -1
+              },
+              "set": {
+                "mira_tone": "kind",
+                "done_mira": 1
+              },
+              "goto": "inv_mira_b"
+            },
+            {
+              "text": "'When exactly did you last see her?'",
+              "add": {
+                "respect": -1,
+                "bond_mira": -1,
+                "actions_left": -1
+              },
+              "set": {
+                "mira_tone": "cold",
+                "done_mira": 1
+              },
+              "goto": "inv_mira_b"
+            }
+          ]
+        }
+      ]
+    },
+    "inv_mira_b": {
+      "chapter": 2,
+      "background": "mira_washroom",
+      "steps": [
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "mira_tone",
+              "op": "==",
+              "value": "kind"
+            }
+          ],
+          "text": "For a while they worked in silence, twisting the wet sheet between them until the water ran out of it in a thin stream. Then Mira began to talk, without looking up."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "mira_tone",
+              "op": "==",
+              "value": "kind"
+            }
+          ],
+          "speaker": "mira",
+          "expression": "tearful",
+          "text": "When I was little, Mum taught me a knot game, for secret notes. A small knot is one. A big knot is a person. A backwards knot means 'not'."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "mira_tone",
+              "op": "==",
+              "value": "kind"
+            }
+          ],
+          "speaker": "mira",
+          "expression": "shy",
+          "text": "She took this job six years ago and never told me why. She only said: 'If I ever disappear, don't believe the stars. Believe the water.'"
+        },
+        {
+          "type": "effects",
+          "if": [
+            {
+              "var": "mira_tone",
+              "op": "==",
+              "value": "kind"
+            }
+          ],
+          "set": {
+            "clue_key": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Clue: the key to the knot game"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mira",
+          "expression": "guarded",
+          "text": "And that night I didn't hear anything. Nothing. Our rooms are next to each other. I wake up when she coughs. But that night I slept like a stone."
+        },
+        {
+          "type": "thought",
+          "text": "Slept like a stone. On the one night it mattered."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_sleep": 1
+          }
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "mira_tone",
+              "op": "==",
+              "value": "cold"
+            }
+          ],
+          "text": "I sounded like a policewoman. She's had enough of those this week."
+        },
+        {
+          "type": "goto",
+          "scene": "e1_hub"
+        }
+      ]
+    },
+    "inv_greta": {
+      "chapter": 2,
+      "background": "mira_washroom",
+      "music": "tension_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Greta was in the linen room, folding sheets with sharp, exact movements, as if every crease were a judgment. She did not look up when Aylin came in. Her keys clinked at her belt."
+        },
+        {
+          "type": "thought",
+          "text": "She burned that room. Her hands smelled of diesel. She keeps every key in this house. And she's frightened. Not of me."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you speak to her?",
+          "options": [
+            {
+              "text": "Press her. Ask straight out about the diesel and the necklace.",
+              "add": {
+                "skepticism": 1,
+                "actions_left": -1
+              },
+              "set": {
+                "greta_trust": "pressed",
+                "done_greta": 1
+              },
+              "goto": "inv_greta_b"
+            },
+            {
+              "text": "Take a sheet and fold it with her. Then ask, quietly, what's weighing on her.",
+              "add": {
+                "belief": 1,
+                "actions_left": -1
+              },
+              "set": {
+                "greta_trust": "gentle",
+                "done_greta": 1
+              },
+              "goto": "inv_greta_b"
+            }
+          ]
+        }
+      ]
+    },
+    "inv_greta_b": {
+      "chapter": 2,
+      "background": "mira_washroom",
+      "steps": [
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "greta_trust",
+              "op": "==",
+              "value": "pressed"
+            }
+          ],
+          "speaker": "aylin",
+          "expression": "determined",
+          "text": "That room was soaked in diesel before it was lit. Your hands smelled of it this morning. Who told you to burn it? And how did the necklace end up in the channel?"
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_trust",
+              "op": "==",
+              "value": "pressed"
+            }
+          ],
+          "text": "Greta's hands stopped. For a moment her face was white and naked with fear. Then it closed again, hard as a shutter."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "greta_trust",
+              "op": "==",
+              "value": "pressed"
+            }
+          ],
+          "speaker": "greta",
+          "expression": "stern",
+          "text": "I don't know what you mean. The room was damp. That's all. You should keep to your papers, miss."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_trust",
+              "op": "==",
+              "value": "pressed"
+            }
+          ],
+          "text": "An hour later, from the archive window, Aylin saw her hurrying down the village path with her shawl pulled over her head, as if someone were waiting for her at the bottom."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_trust",
+              "op": "==",
+              "value": "gentle"
+            }
+          ],
+          "text": "They folded in silence. One sheet. Two. Three. Greta's movements slowed, and at last her hands stopped altogether, resting on the white linen as if she had forgotten them there."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "greta_trust",
+              "op": "==",
+              "value": "gentle"
+            }
+          ],
+          "speaker": "greta",
+          "expression": "frightened",
+          "text": "Some fires are lit to stop worse things being found. That's all I can say. Please. Don't ask me again. Not here."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_trust",
+              "op": "==",
+              "value": "gentle"
+            }
+          ],
+          "text": "She looked at Aylin for the first time. It was the look of someone who has been carrying something heavy for a very long time, and has just seen a place where she might, one day, set it down."
+        },
+        {
+          "type": "goto",
+          "scene": "e1_hub"
+        }
+      ]
+    },
+    "e1_threat": {
+      "chapter": 2,
+      "background": "aylin_bedroom",
+      "music": "tension_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "In the late afternoon she went up to her room to fetch a notebook, and stopped in the doorway."
+        },
+        {
+          "type": "narration",
+          "text": "Nothing was out of place. That was the first thing. The bed was made, the window shut, her bag on the chair exactly where she had left it."
+        },
+        {
+          "type": "narration",
+          "text": "But the envelope, which she had put at the very bottom of the bag, now lay on top. And the photograph inside it was face down."
+        },
+        {
+          "type": "narration",
+          "text": "In the air, very faint, hung a smell she half knew and could not place. Something sweet and warm and green, like a summer afternoon."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Someone wanted to know whether I had one of these photos. That means they know who else might. That means there are others."
+        },
+        {
+          "type": "thought",
+          "tone": "faith",
+          "text": "And whoever it was wanted me to know they had been here."
+        },
+        {
+          "type": "narration",
+          "text": "She put the photograph inside her coat, against her heart, and did not take it out again."
+        },
+        {
+          "type": "goto",
+          "scene": "s09b_evening"
+        }
+      ]
+    },
+    "s09b_evening": {
+      "chapter": 2,
+      "background": "manor_dining_hall",
+      "music": "evening_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Evening. The guests drifted off to their rooms one by one, and the old house creaked and settled around them like a ship at anchor."
+        },
+        {
+          "type": "narration",
+          "text": "On her way upstairs, Aylin passed the fresco gallery. A light was still burning inside."
+        },
+        {
+          "type": "goto",
+          "scene": "ev_julian"
+        }
+      ]
+    },
+    "ev_julian": {
+      "chapter": 2,
+      "background": "manor_fresco_gallery",
+      "music": "romance_soft",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Julian was high on the scaffolding with a lamp beside him, cleaning a painted sky one square centimetre at a time. He did not notice her until she coughed."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "laugh",
+          "text": "Sorry, I didn't hear you come in. When I'm working, the house could fall down around me."
+        },
+        {
+          "type": "narration",
+          "text": "He climbed down and held the lamp up for her. Across the ceiling, faded but still beautiful, seven stars shone over a blue river."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "thoughtful",
+          "text": "Look here, in the reeds by the bank. Someone painted over something. You can still see the outline if the light is right... a little woven basket. Why would anyone hide a basket?"
+        },
+        {
+          "type": "thought",
+          "text": "A basket in the reeds. Like in my dream."
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you say?",
+          "options": [
+            {
+              "text": "'Maybe someone didn't want it to be found.'",
+              "add": {
+                "aff_julian": 1
+              },
+              "goto": "ev_julian_b"
+            },
+            {
+              "text": "'Why don't you drink Agnes's tea?'",
+              "add": {
+                "aff_julian": 1,
+                "skepticism": 1
+              },
+              "goto": "ev_julian_b",
+              "set": {
+                "julian_q": "tea"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "ev_julian_b": {
+      "chapter": 2,
+      "background": "manor_fresco_gallery",
+      "music": "romance_soft",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "For half a second something moved behind his eyes, quick as a fish under dark water. Then he smiled.",
+          "if": [
+            {
+              "var": "julian_q",
+              "op": "==",
+              "value": "tea"
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "smile",
+          "text": "Linden gives me a headache. Always has. Since I was a boy.",
+          "if": [
+            {
+              "var": "julian_q",
+              "op": "==",
+              "value": "tea"
+            }
+          ]
+        },
+        {
+          "type": "thought",
+          "text": "Since he was a boy. Where does an architect from far away drink linden as a boy?",
+          "if": [
+            {
+              "var": "julian_q",
+              "op": "==",
+              "value": "tea"
+            }
+          ]
+        },
+        {
+          "type": "narration",
+          "text": "They talked about pigments and paper for an hour, and she found him easy to talk to, which surprised her, because she did not find many people easy to talk to."
+        },
+        {
+          "type": "narration",
+          "text": "When she turned to go, the stairwell below was pitch black. He had already lit a second lamp, and he held it out to her, handle first."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "smile",
+          "text": "Careful on the third step. It's rotten."
+        },
+        {
+          "type": "narration",
+          "text": "Further along the corridor, the library door stood open a crack. Firelight lay across the floorboards, and the smell of old paper came out to meet her."
+        },
+        {
+          "type": "goto",
+          "scene": "ev_theo"
+        }
+      ]
+    },
+    "ev_theo": {
+      "chapter": 2,
+      "background": "manor_library",
+      "music": "romance_mystery",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The library was a deep, warm room lined with books to the ceiling. A fire burned in the grate, and in a leather armchair before it sat Theo, boots on the fender, a worn book open on his knee. Dark prayer beads were wrapped twice around his left wrist, and in the firelight she saw thin white scars across the knuckles of his right hand."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "smirk",
+          "text": "If you're looking for the murderer, everyone says it's me."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you answer?",
+          "options": [
+            {
+              "text": "'I'd rather hear it from you.'",
+              "add": {
+                "aff_theo": 1
+              },
+              "goto": "ev_theo_b"
+            },
+            {
+              "text": "'Why do you flinch when they call you his nephew?'",
+              "add": {
+                "aff_theo": 1,
+                "skepticism": 1
+              },
+              "goto": "ev_theo_b"
+            }
+          ]
+        }
+      ]
+    },
+    "ev_theo_b": {
+      "chapter": 2,
+      "background": "manor_library",
+      "music": "romance_mystery",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Something that was almost a smile crossed his face. He closed the book on one finger."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "serious",
+          "text": "Leyla asked me once where my uncle keeps a certain key. I told her. I didn't ask why. Some people you don't ask."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "guarded",
+          "text": "I ride at night sometimes. Last week I saw a car going up the mountain road with its lights off. People who drive like that usually..."
+        },
+        {
+          "type": "narration",
+          "text": "He did not finish. He looked at her for a moment, at the loupe on its cord around her neck."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "soft",
+          "text": "You restore paper. Tell me something. If someone writes in pencil and then rubs it out, is it really gone?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "thoughtful",
+          "text": "Almost never. The graphite goes down into the fibres. With the right light, from the side, you can often still read it."
+        },
+        {
+          "type": "narration",
+          "text": "He nodded slowly, as if she had confirmed something he had needed to hear for a very long time. Then he opened his book again, and the conversation was over."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "neutral",
+          "text": "Goodnight. Lock your door."
+        },
+        {
+          "type": "choice",
+          "prompt": "Before bed, there's time for one more person.",
+          "options": [
+            {
+              "text": "Mira. Nobody should be alone tonight.",
+              "goto": "ev_mira"
+            },
+            {
+              "text": "Lieutenant Calder, over coffee in the dining hall.",
+              "goto": "ev_iris"
+            },
+            {
+              "text": "Go to bed. Tomorrow will be long.",
+              "add": {
+                "skepticism": 1
+              },
+              "goto": "e1_night"
+            }
+          ]
+        }
+      ]
+    },
+    "ev_mira": {
+      "chapter": 2,
+      "background": "mira_washroom",
+      "music": "friendship_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Mira was sitting on an upturned bucket in the washroom, trying to braid her hair with hands that would not stop shaking. Aylin took the braid from her without asking."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mira",
+          "expression": "shy",
+          "text": "Mum used to do this. She always pulled too tight."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "smile",
+          "text": "Then I'll pull too tight too."
+        },
+        {
+          "type": "narration",
+          "text": "Mira laughed. It was a small, cracked laugh, the first Aylin had heard from her, but it was real."
+        },
+        {
+          "type": "effects",
+          "add": {
+            "bond_mira": 1
+          },
+          "toast": "Mira: friendship grows"
+        },
+        {
+          "type": "goto",
+          "scene": "e1_night"
+        }
+      ]
+    },
+    "ev_iris": {
+      "chapter": 2,
+      "background": "manor_dining_hall",
+      "music": "friendship_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Iris Calder was alone at the far end of the long dining table, under a single lamp, with a pot of coffee so strong it could have stood up on its own."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "iris",
+          "expression": "smirk",
+          "text": "Everyone keeps telling me about stars and curses. You're the first person who's asked what I've actually got."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "calm",
+          "text": "So what have you actually got?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "iris",
+          "expression": "serious",
+          "text": "A burned room, and a lot of people who suddenly can't remember anything."
+        },
+        {
+          "type": "effects",
+          "add": {
+            "bond_iris": 1
+          },
+          "toast": "Iris: friendship grows"
+        },
+        {
+          "type": "goto",
+          "scene": "e1_night"
+        }
+      ]
+    },
+    "e1_night": {
+      "chapter": 3,
+      "chapter_title": "The Stone",
+      "background": "aylin_bedroom",
+      "music": "night_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Midnight. Rain on the slates above her narrow bed. Aylin lay in the dark and could not sleep."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "They burned the bed, the walls, the clothes, the curtains. Everything but the floor. Fire looks for what burns. People look for what's hidden. Whoever soaked that room was looking for something, and didn't find it, and burned the room so no one else could either."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "clue_key",
+              "op": "==",
+              "value": 1
+            }
+          ],
+          "tone": "faith",
+          "text": "'Don't believe the stars. Believe the water.'"
+        },
+        {
+          "type": "thought",
+          "text": "And the only thing in that room that fire can't reach is the water under the stone."
+        },
+        {
+          "type": "narration",
+          "text": "She got up, pulled on her coat, and opened her door."
+        },
+        {
+          "type": "narration",
+          "text": "Julian was standing in the corridor in his socks, a candle in his hand, looking as if he had been about to knock and had changed his mind several times."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "laugh",
+          "text": "I couldn't sleep either. I've been standing here for ten minutes trying to think of a reason to be standing here."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "neutral",
+          "text": "She's going to the burned room. Obviously."
+        },
+        {
+          "type": "narration",
+          "text": "Theo was leaning against the wall at the top of the stairs, fully dressed, as if he had not gone to bed at all."
+        },
+        {
+          "type": "goto",
+          "scene": "e1_stone"
+        }
+      ]
+    },
+    "e1_stone": {
+      "chapter": 3,
+      "background": "manor_burned_room",
+      "music": "reveal_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The lock gave way to Theo's wire for the second time that day. Julian set the candle on the floor and knelt beside the stone, worked his fingers under its edge, and lifted it as easily as a lid."
+        },
+        {
+          "type": "narration",
+          "text": "Beneath it the dark water ran, quick and cold and nearly silent. And just above the waterline, in the side of the channel, someone had chiselled a small square niche into the stone."
+        },
+        {
+          "type": "narration",
+          "text": "In it lay a packet wrapped in oilcloth and tied with red wool."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin's hands were steady when she untied it. She was surprised by that, later."
+        },
+        {
+          "type": "narration",
+          "text": "Inside was a single sheet of paper, torn from a notebook. Ruled in columns, in a small, tidy, unfamiliar hand. A date. A sum of money. And a letter of the alphabet, one for each line, though the edge where the letters ran had been torn away so that only a few of them were left."
+        },
+        {
+          "type": "narration",
+          "text": "Twenty-seven years of dates, running down the page."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin's eyes went down the column without her telling them to, the way your eyes find your own name on a list."
+        },
+        {
+          "type": "narration",
+          "text": "And stopped."
+        },
+        {
+          "type": "narration",
+          "text": "The day. The month. The year. Her own birthday, written in someone else's hand, with a price beside it."
+        },
+        {
+          "type": "thought",
+          "text": "Oh Allah."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Leyla didn't leave. She found this, and hid it where only the water could keep it, and that's why she was taken. That's why the room was burned. Not to clean it. To find this."
+        },
+        {
+          "type": "effects",
+          "toast": "Case solved: Leyla did not leave. She was taken for what she found."
+        },
+        {
+          "type": "narration",
+          "text": "Julian was looking at her face. He did not ask anything. He only moved the candle closer, so she could see."
+        },
+        {
+          "type": "narration",
+          "text": "Theo was not looking at her at all. He was looking at the page, at a line one year below hers. His face had gone completely white."
+        },
+        {
+          "type": "narration",
+          "text": "Under their feet, the water went on running, carrying everything away."
+        },
+        {
+          "type": "end",
+          "ending_id": "ep1_end",
+          "title": "End of Episode 1: Given to the Water. To be continued..."
+        }
+      ]
+    }
+  }
+}

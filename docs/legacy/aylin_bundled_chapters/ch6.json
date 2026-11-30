@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "id": "aylin_river_and_well",
+    "title": "The River Remembers",
+    "subtitle": "Aylin and the Page That Floated",
+    "version": "1.1",
+    "language": "en",
+    "genre": [
+      "mystery",
+      "slow-burn drama",
+      "spiritual",
+      "detective"
+    ],
+    "estimated_playtime_minutes": 38,
+    "start_scene": "end_appeal"
+  },
+  "stats": {
+    "belief": {
+      "label": "Belief",
+      "description": "Trust in the unseen, in patience, and in meaning beyond what can be measured.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#C9A227"
+    },
+    "skepticism": {
+      "label": "Skepticism",
+      "description": "The habit of asking, testing and refusing easy answers. A strength, not a flaw.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#2E7D9A"
+    },
+    "respect": {
+      "label": "Respect",
+      "description": "How much people trust Aylin to listen before judging.",
+      "min": 0,
+      "max": 100,
+      "start": 30,
+      "color": "#8E4B7A"
+    }
+  },
+  "variables": {
+    "belief": 40,
+    "skepticism": 40,
+    "respect": 30,
+    "bond_idris": 0,
+    "bond_deniz": 0,
+    "actions_left": 2,
+    "done_lab": 0,
+    "done_watch": 0,
+    "done_idris": 0,
+    "clue_paper": 0,
+    "clue_stitch": 0,
+    "clue_night": 0,
+    "clue_witness": 0,
+    "clue_water": 0,
+    "proof": 0,
+    "interpret": "",
+    "nene_reply": "",
+    "idris_tone": "",
+    "zeynep_trust": "",
+    "approach": "",
+    "allies": "",
+    "page_in_place": 1
+  },
+  "characters": {
+    "aylin": {
+      "name": "Aylin",
+      "role": "Paper conservator, 27",
+      "expressions": [
+        "neutral",
+        "thoughtful",
+        "shocked",
+        "tearful",
+        "determined",
+        "smile",
+        "doubtful",
+        "calm"
+      ]
+    },
+    "nene": {
+      "name": "Nene Fatma",
+      "role": "Aylin's grandmother, retired archivist, 74",
+      "expressions": [
+        "neutral",
+        "smile",
+        "wise",
+        "worried"
+      ]
+    },
+    "idris": {
+      "name": "Idris",
+      "role": "Ebru (paper marbling) master and conservator, 31",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "warm",
+        "hurt",
+        "relieved"
+      ]
+    },
+    "deniz": {
+      "name": "Deniz Arslan",
+      "role": "Document examiner for the insurer, agnostic, precise",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "smirk",
+        "impressed",
+        "serious"
+      ]
+    }
+  },
+  "backgrounds": [
+    "courthouse_steps",
+    "library_reading_room"
+  ],
+  "scenes": {
+    "end_appeal": {
+      "chapter": 6,
+      "chapter_title": "Not Yet",
+      "background": "courthouse_steps",
+      "music": "ending_hope",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Haluk talks his way past the evidence. A figure of speech, a misunderstanding. The court postpones. The developer's lawyers smile."
+        },
+        {
+          "type": "narration",
+          "text": "The building is sold on a technicality. The kitchen has until the end of the month."
+        },
+        {
+          "type": "narration",
+          "text": "But the page exists, and so do the people who now know what it says. Idris starts a petition. Zeynep brings a folder of names. Deniz, unasked, files a note with the insurer."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "wise",
+          "text": "Remember the story, Aylin. It didn't end at the river. The basket floated long before it reached anyone."
+        },
+        {
+          "type": "thought",
+          "text": "Not yet. That isn't the same as no."
+        },
+        {
+          "type": "end",
+          "ending_id": "not_yet",
+          "title": "Ending: Not Yet"
+        }
+      ]
+    },
+    "end_both": {
+      "chapter": 6,
+      "chapter_title": "Both Wings",
+      "background": "courthouse_steps",
+      "music": "ending_warm",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Friday. The court reads the true page 41 aloud. The kitchen stays. Haluk's pen shakes as he signs a statement that is longer than any contract he ever wrote."
+        },
+        {
+          "type": "narration",
+          "text": "Zeynep is offered a post as assistant archivist. She asks, politely, if she can keep the night shift. 'It's when I notice things,' she says."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "impressed",
+          "text": "My report says: paper, thread, witness, a lawyer's own mouth. It also says: 'Unexplained, how the conservator knew where to look.' I'm leaving that line in."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "idris",
+          "expression": "warm",
+          "text": "Take this. It's the blue I mixed that night, after you asked me the question properly."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "smile",
+          "text": "Which part did you keep, my girl? The doubt or the dream?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "smile",
+          "text": "Both. The questions kept me honest. The story kept me kind. Neither one was the enemy of the other."
+        },
+        {
+          "type": "narration",
+          "text": "That night Aylin dreams of a mountainside at dusk, and a fire seen from far away, and someone walking toward it. She doesn't wake. For once, she does not try to solve it. She lets it be.",
+          "source": "Quran 28:29"
+        },
+        {
+          "type": "end",
+          "ending_id": "both_wings",
+          "title": "Ending: Both Wings"
+        }
+      ]
+    },
+    "end_evidence": {
+      "chapter": 6,
+      "chapter_title": "The Clean Verdict",
+      "background": "courthouse_steps",
+      "music": "ending_cool",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The case is airtight. Every leaf, every fibre, every timestamp. Haluk is charged, and the kitchen is saved on Friday afternoon."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "neutral",
+          "text": "Textbook. Nothing more to add."
+        },
+        {
+          "type": "thought",
+          "text": "It was. And somehow I feel like someone who won an argument and lost a conversation."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "wise",
+          "text": "You solved the case. Did the case solve you?"
+        },
+        {
+          "type": "narration",
+          "text": "Aylin opens her notebook to the dream, still written in careful bullet points. She reads the line about the sister again, and for the first time in years, she doesn't need it to be a fact to let it be true."
+        },
+        {
+          "type": "end",
+          "ending_id": "clean_verdict",
+          "title": "Ending: The Clean Verdict"
+        }
+      ]
+    },
+    "end_lonely": {
+      "chapter": 6,
+      "chapter_title": "The Quiet Room",
+      "background": "library_reading_room",
+      "music": "ending_cold",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The page is real. The court is satisfied. Haluk is gone. And the library is very quiet."
+        },
+        {
+          "type": "narration",
+          "text": "Idris has moved his trays to a shop across the river. Zeynep has resigned without saying why. Deniz files his report in two lines."
+        },
+        {
+          "type": "thought",
+          "text": "I won. And everyone who helped me won't look me in the eye."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "worried",
+          "text": "Go and ask them what their matter is. Not as a conservator. As the girl at the well."
+        },
+        {
+          "type": "end",
+          "ending_id": "quiet_room",
+          "title": "Ending: The Quiet Room"
+        }
+      ]
+    },
+    "end_trust": {
+      "chapter": 6,
+      "chapter_title": "Open Hands",
+      "background": "courthouse_steps",
+      "music": "ending_gentle",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The case holds, barely. Haluk's lawyers pick at every seam. What saves it isn't the evidence you collected. It's the people who show up: Zeynep, Idris, Deniz and his camera, all because they believed you'd carry their words carefully."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "serious",
+          "text": "You were lucky. Next time, bring me a test, not just a feeling."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "smile",
+          "text": "Next time, I will. Both."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "smile",
+          "text": "Trust without checking is half a bridge. But it's still a bridge. Now build the other half."
+        },
+        {
+          "type": "end",
+          "ending_id": "open_hands",
+          "title": "Ending: Open Hands"
+        }
+      ]
+    }
+  }
+}

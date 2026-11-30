@@ -1,0 +1,95 @@
+{
+  "format": "story-chapter/2",
+  "meta": {
+    "story_id": "the_river_remembers",
+    "chapter": 2,
+    "title": "The Well",
+    "start_scene": "s11_dream_well",
+    "language": "en",
+    "version": 1,
+    "ambience": "dust",
+    "content_notes": [
+      "Prophets are NEVER shown or voiced. Prophet Musa (peace be upon him) appears only as a back, a shadow, or through what he does. The infant is never shown; the dream looks away.",
+      "Dream scenes follow the Quranic account (28:4-13, 20:37-40, and later 28:22-24). Every added detail in the dream is atmosphere only (light, sound, the movement of hands, the mood of a room) and never states, changes or contradicts anything the Quran says.",
+      "Deliberately left out because they are not in the Quran: a dream of Pharaoh and its interpretation by priests; names such as the queen's name; the river being named; who named the infant; the queen's inability to bear children; Pharaoh's personal reaction to the infant; the mother nursing him inside the palace; any invented speech for a Prophet. Where the Quran gives no location or detail (for example where the reunion happens), the dream does not show one.",
+      "Names not given in the Quran (the mother, the sister, the queen) are not given here either."
+    ]
+  },
+  "variables": {},
+  "characters": {
+    "stranger": {
+      "name": "The Stranger at the Well",
+      "role": "Dream. NEVER shown from the front; silhouette/back only.",
+      "expressions": [
+        "silhouette"
+      ],
+      "show": false
+    }
+  },
+  "assets": {
+    "base": "stories/the_river_remembers"
+  },
+  "scenes": {
+    "s11_dream_well": {
+      "background": "dream_well_noon",
+      "music": "dream_theme_desert",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Sun. Dust. A well in a land where nothing is easy. Shepherds crowd the water; their flocks push and shove."
+        },
+        {
+          "type": "narration",
+          "text": "Apart from them stand two women, holding their sheep back, eyes lowered. Nobody notices them. Aylin does, the way she noticed the sister."
+        },
+        {
+          "type": "narration",
+          "text": "A stranger arrives, travel-worn, exiled from a home he cannot return to. The dream keeps him as a figure from behind: a back, a staff, a long shadow. Aylin finds she doesn't mind.",
+          "source": "Quran 28:22-23"
+        },
+        {
+          "type": "thought",
+          "text": "I wasn't asked to see his face. I was asked to see what he did."
+        },
+        {
+          "type": "narration",
+          "text": "He does not water his own animals first. He walks over to the two women and asks a short question."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "stranger",
+          "expression": "silhouette",
+          "text": "What is your matter?"
+        },
+        {
+          "type": "narration",
+          "text": "They tell him: they cannot water until the shepherds leave, and their father is a very old man."
+        },
+        {
+          "type": "narration",
+          "text": "Without a speech, he waters their flock for them. Then he withdraws into the shade and says, to no one in the world but the One who hears him: My Lord, I am in need of whatever good You send down to me.",
+          "source": "Quran 28:24"
+        },
+        {
+          "type": "thought",
+          "tone": "faith",
+          "text": "He asked first. Before judging, before fixing, he asked what was wrong. And then he admitted he was empty-handed."
+        },
+        {
+          "type": "thought",
+          "text": "Strong enough to carry water. Humble enough to say 'I need'. I've only ever been good at one of those."
+        },
+        {
+          "type": "narration",
+          "text": "The rope creaks. The creak becomes the sound of the library door."
+        },
+        {
+          "type": "end",
+          "ending_id": "ch2_complete",
+          "title": "The Well"
+        }
+      ],
+      "ambience": "dust"
+    }
+  }
+}

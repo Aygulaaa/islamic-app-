@@ -1,0 +1,553 @@
+{
+  "meta": {
+    "id": "aylin_river_and_well",
+    "title": "The River Remembers",
+    "subtitle": "Aylin and the Page That Floated",
+    "version": "1.1",
+    "language": "en",
+    "genre": [
+      "mystery",
+      "slow-burn drama",
+      "spiritual",
+      "detective"
+    ],
+    "estimated_playtime_minutes": 38,
+    "start_scene": "s10_night"
+  },
+  "stats": {
+    "belief": {
+      "label": "Belief",
+      "description": "Trust in the unseen, in patience, and in meaning beyond what can be measured.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#C9A227"
+    },
+    "skepticism": {
+      "label": "Skepticism",
+      "description": "The habit of asking, testing and refusing easy answers. A strength, not a flaw.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#2E7D9A"
+    },
+    "respect": {
+      "label": "Respect",
+      "description": "How much people trust Aylin to listen before judging.",
+      "min": 0,
+      "max": 100,
+      "start": 30,
+      "color": "#8E4B7A"
+    }
+  },
+  "variables": {
+    "belief": 40,
+    "skepticism": 40,
+    "respect": 30,
+    "bond_idris": 0,
+    "bond_deniz": 0,
+    "actions_left": 2,
+    "done_lab": 0,
+    "done_watch": 0,
+    "done_idris": 0,
+    "clue_paper": 0,
+    "clue_stitch": 0,
+    "clue_night": 0,
+    "clue_witness": 0,
+    "clue_water": 0,
+    "proof": 0,
+    "interpret": "",
+    "nene_reply": "",
+    "idris_tone": "",
+    "zeynep_trust": "",
+    "approach": "",
+    "allies": "",
+    "page_in_place": 1
+  },
+  "characters": {
+    "aylin": {
+      "name": "Aylin",
+      "role": "Paper conservator, 27",
+      "expressions": [
+        "neutral",
+        "thoughtful",
+        "shocked",
+        "tearful",
+        "determined",
+        "smile",
+        "doubtful",
+        "calm"
+      ]
+    },
+    "stranger": {
+      "name": "The Stranger at the Well",
+      "role": "Dream. NEVER shown from the front; silhouette/back only.",
+      "expressions": [
+        "silhouette"
+      ]
+    },
+    "nene": {
+      "name": "Nene Fatma",
+      "role": "Aylin's grandmother, retired archivist, 74",
+      "expressions": [
+        "neutral",
+        "smile",
+        "wise",
+        "worried"
+      ]
+    },
+    "zeynep": {
+      "name": "Zeynep",
+      "role": "Night cleaner, 45",
+      "expressions": [
+        "shy",
+        "worried",
+        "steady",
+        "smile"
+      ]
+    }
+  },
+  "backgrounds": [
+    "aylin_bedroom_night",
+    "dream_well_noon",
+    "library_corridor_morning"
+  ],
+  "scenes": {
+    "s10_night": {
+      "chapter": 3,
+      "chapter_title": "What Is Your Matter?",
+      "background": "aylin_bedroom_night",
+      "music": "night_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Night. Rain again. You lie awake counting what you know."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "belief",
+              "op": ">=",
+              "value": 50
+            }
+          ],
+          "tone": "faith",
+          "text": "A sentence from the dream keeps returning: follow, and don't let them see you looking."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "skepticism",
+              "op": ">=",
+              "value": 50
+            }
+          ],
+          "tone": "skeptic",
+          "text": "No. I will not build a case on a dream. I will build it on thread and paper. If the dream helps me look, that's all it gets to do."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "respect",
+              "op": "<",
+              "value": 38
+            }
+          ],
+          "text": "Everyone in that building is guarded around me. Maybe because I've been guarded around them."
+        },
+        {
+          "type": "narration",
+          "text": "Eventually, she sleeps."
+        },
+        {
+          "type": "goto",
+          "scene": "s11_dream_well"
+        }
+      ]
+    },
+    "s11_dream_well": {
+      "chapter": 3,
+      "background": "dream_well_noon",
+      "music": "dream_theme_desert",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Sun. Dust. A well in a land where nothing is easy. Shepherds crowd the water; their flocks push and shove."
+        },
+        {
+          "type": "narration",
+          "text": "Apart from them stand two women, holding their sheep back, eyes lowered. Nobody notices them. Aylin does, the way she noticed the sister."
+        },
+        {
+          "type": "narration",
+          "text": "A stranger arrives, travel-worn, exiled from a home he cannot return to. The dream keeps him as a figure from behind: a back, a staff, a long shadow. Aylin finds she doesn't mind.",
+          "source": "Quran 28:22-23"
+        },
+        {
+          "type": "thought",
+          "text": "I wasn't asked to see his face. I was asked to see what he did."
+        },
+        {
+          "type": "narration",
+          "text": "He does not water his own animals first. He walks over to the two women and asks a short question."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "stranger",
+          "expression": "silhouette",
+          "text": "What is your matter?"
+        },
+        {
+          "type": "narration",
+          "text": "They tell him: they cannot water until the shepherds leave, and their father is a very old man."
+        },
+        {
+          "type": "narration",
+          "text": "Without a speech, he waters their flock for them. Then he withdraws into the shade and says, to no one in the world but the One who hears him: My Lord, I am in need of whatever good You send down to me.",
+          "source": "Quran 28:24"
+        },
+        {
+          "type": "thought",
+          "tone": "faith",
+          "text": "He asked first. Before judging, before fixing, he asked what was wrong. And then he admitted he was empty-handed."
+        },
+        {
+          "type": "thought",
+          "text": "Strong enough to carry water. Humble enough to say 'I need'. I've only ever been good at one of those."
+        },
+        {
+          "type": "narration",
+          "text": "The rope creaks. The creak becomes the sound of the library door."
+        },
+        {
+          "type": "goto",
+          "scene": "s12_zeynep"
+        }
+      ]
+    },
+    "s12_zeynep": {
+      "chapter": 3,
+      "background": "library_corridor_morning",
+      "music": "library_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Thursday morning. The library smells of floor wax and anxiety. Friday is a day away."
+        },
+        {
+          "type": "narration",
+          "text": "Zeynep, the night cleaner, wrings a mop in the corridor, trying to look like part of the wall. For two years Aylin has said 'good morning' to her and nothing more. Nobody asks Zeynep anything. Nobody asks what she has seen, because nobody imagines she has seen anything."
+        },
+        {
+          "type": "thought",
+          "text": "He asked first. All right."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you approach Zeynep?",
+          "options": [
+            {
+              "text": "Take the mop bucket from her hands, carry it to the sink, then ask: 'What is your matter, Zeynep? Is something on your mind?'",
+              "add": {
+                "respect": 5,
+                "belief": 1
+              },
+              "set": {
+                "zeynep_trust": "high"
+              },
+              "goto": "s12b_testimony"
+            },
+            {
+              "text": "Sit on the stairs beside her. 'I'm not an investigator today. I'm a colleague who'd like to hear what you heard.'",
+              "add": {
+                "respect": 4,
+                "skepticism": 1
+              },
+              "set": {
+                "zeynep_trust": "high"
+              },
+              "goto": "s12b_testimony"
+            },
+            {
+              "text": "Ask Deniz to question her formally.",
+              "add": {
+                "respect": -2,
+                "skepticism": 1
+              },
+              "set": {
+                "zeynep_trust": "low"
+              },
+              "goto": "s12b_testimony"
+            }
+          ]
+        }
+      ]
+    },
+    "s12b_testimony": {
+      "chapter": 3,
+      "background": "library_corridor_morning",
+      "steps": [
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "zeynep_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "speaker": "zeynep",
+          "expression": "steady",
+          "text": "Tuesday night, 2:20, I was in the service passage. A man came in through the east door with a stiff left knee. I know that walk; he treats stairs like enemies. He carried a flat folder, the kind artists use. He went into Idris Bey's workshop and came out without it. He wore the foundation's blue scarf."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "zeynep_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "speaker": "zeynep",
+          "expression": "worried",
+          "text": "I told no one. Nobody asks me. And I thought it was Idris Bey, and I couldn't make that make sense."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "zeynep_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "speaker": "aylin",
+          "expression": "calm",
+          "text": "Thank you for telling me. You were right not to guess out loud."
+        },
+        {
+          "type": "effects",
+          "if": [
+            {
+              "var": "zeynep_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "set": {
+            "clue_witness": 1,
+            "clue_water": 1
+          },
+          "add": {
+            "proof": 2,
+            "bond_idris": 1
+          },
+          "toast": "Clue found: A man with a limp, a folder, the workshop"
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "zeynep_trust",
+              "op": "==",
+              "value": "low"
+            }
+          ],
+          "speaker": "zeynep",
+          "expression": "shy",
+          "text": "I... didn't see anything. I only clean."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "zeynep_trust",
+              "op": "==",
+              "value": "low"
+            }
+          ],
+          "text": "She grips the mop like a railing. After a long silence she adds, very quietly: 'A man. His walk was strange. That's all I know.' Then she is gone, like water through fingers."
+        },
+        {
+          "type": "effects",
+          "if": [
+            {
+              "var": "zeynep_trust",
+              "op": "==",
+              "value": "low"
+            }
+          ],
+          "set": {
+            "clue_witness": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Clue found: A man with an odd walk"
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "zeynep_trust",
+              "op": "==",
+              "value": "low"
+            }
+          ],
+          "text": "She knew more. She just didn't believe I'd carry it carefully. That's on me."
+        },
+        {
+          "type": "goto",
+          "scene": "s13_deduce"
+        }
+      ]
+    },
+    "s13_deduce": {
+      "chapter": 3,
+      "background": "library_corridor_morning",
+      "steps": [
+        {
+          "type": "branch",
+          "cases": [
+            {
+              "if": [
+                {
+                  "var": "clue_water",
+                  "op": "==",
+                  "value": 1
+                }
+              ],
+              "goto": "s14_discovery"
+            },
+            {
+              "if": [
+                {
+                  "var": "belief",
+                  "op": ">=",
+                  "value": 50
+                }
+              ],
+              "goto": "s13a_intuition"
+            },
+            {
+              "if": [
+                {
+                  "var": "skepticism",
+                  "op": ">=",
+                  "value": 50
+                }
+              ],
+              "goto": "s13b_logic"
+            }
+          ],
+          "else": "s13c_nene_nudge"
+        }
+      ]
+    },
+    "s13a_intuition": {
+      "chapter": 3,
+      "background": "library_corridor_morning",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "A line from Nene arrives like a bell: what a mother cannot keep with her, she gives to the water."
+        },
+        {
+          "type": "thought",
+          "tone": "faith",
+          "text": "Water. In this building, water means one room. The room where paper floats on colour."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_water": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Insight: Where would one hide a page?"
+        },
+        {
+          "type": "goto",
+          "scene": "s14_discovery"
+        }
+      ]
+    },
+    "s13b_logic": {
+      "chapter": 3,
+      "background": "library_corridor_morning",
+      "steps": [
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "A thief with a flat folder. A key that isn't the loud one. A frame that points at one man. What room is full of identical flat sheets where nobody would count one more?"
+        },
+        {
+          "type": "narration",
+          "text": "The answer is so obvious it is almost embarrassing."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_water": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Deduction: The ebru workshop"
+        },
+        {
+          "type": "goto",
+          "scene": "s14_discovery"
+        }
+      ]
+    },
+    "s13c_nene_nudge": {
+      "chapter": 3,
+      "background": "library_corridor_morning",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "You are stuck. So you do what you should have done earlier: you call her."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "wise",
+          "text": "Where does a library hide one sheet of paper, my girl? Where it has a thousand of its own."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "shocked",
+          "text": "The ebru racks. Nene, you're terrifying."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "nene",
+          "expression": "smile",
+          "text": "I'm old. It's the same thing."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_water": 1
+          },
+          "add": {
+            "proof": 1,
+            "respect": 1
+          },
+          "toast": "Nene's nudge: The workshop"
+        },
+        {
+          "type": "goto",
+          "scene": "s14_discovery"
+        }
+      ]
+    }
+  }
+}

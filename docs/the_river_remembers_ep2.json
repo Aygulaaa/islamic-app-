@@ -1,0 +1,1725 @@
+{
+  "meta": {
+    "id": "aylin_river_ep2",
+    "title": "The River Remembers",
+    "subtitle": "Episode 2: Seven Knots",
+    "version": "5.0",
+    "language": "en",
+    "genre": [
+      "mystery",
+      "slow-burn drama",
+      "spiritual",
+      "detective"
+    ],
+    "estimated_playtime_minutes": 20,
+    "start_scene": "ep2_dream_bank",
+    "content_notes": [
+      "Prophets are NEVER shown or voiced. Prophet Musa (peace be upon him) appears only as an infant whose face is never shown, or as an adult figure seen only from behind.",
+      "Dreams follow the Quranic account (28:4-13, 28:20-25). Pharaoh's dream of fire from the east is not in the Quran; it comes from classical tafsir (Ibn Kathir on 28:4-6). Unnamed figures (the mother, the sister, the queen, the man who warns) stay unnamed.",
+      "Every episode begins with a dream. Dreams contain NO player choices; choices happen only in waking life. Inside a dream Aylin reacts emotionally and does not recognise the story.",
+      "Episode 1 dream: Pharaoh's court, the mother, the basket on the river (letting go). Episode 2: the sister follows, the palace, the return (following unseen). Episode 3: the warning, the flight, the well, the invitation (finding a home among strangers).",
+      "One solved case per episode. Ep1: Did Leyla leave? (No - she was taken for the page she found.) Ep2: Who takes the maids? (Agnes - after the clues seem to point at Greta.) Ep3: Where is Leyla? (The sanatorium cellar.)",
+      "Leyla is NOT Aylin's mother. Agnes took Leyla's first child, a son, years ago; Leyla came back to find him and found Agnes's notebook of sales instead.",
+      "Hidden secrets, hinted but never stated: Julian is Agnes's estranged son. Theo is Leyla's lost son, bought by Adrian and raised as his 'nephew'. The 'F.' beside Aylin's birth date in the notebook points to Nene Fatma. Who sent Aylin the photo (in a left-handed hand) is left open: Leyla and Theo are both left-handed.",
+      "Julian and Theo accompany Aylin from the end of the first dinner onward. Romance is gentle and restrained; both are practising Muslims; no confession and no route choice yet.",
+      "The story involves a baby-selling scheme, an abduction, a fire and (in one branch) the death of a young woman from smoke. Nothing is shown graphically.",
+      "Stat rewards: +1 for an ordinary choice, +2 only for a very hard choice. All variables carry over between episodes."
+    ],
+    "setting": {
+      "era": "Present day (mid-2020s)",
+      "place": "Voss Manor, a remote stone house high in unnamed mountains, and an abandoned sanatorium above it. No real city names."
+    },
+    "episode": 2,
+    "episode_title": "Seven Knots"
+  },
+  "engine_spec": {
+    "note_for_developer": "Scenes contain a list of 'steps' executed in order. Any step may have an 'if' (list of conditions, ALL must be true) - if false the step is skipped. Variables and stats share one flat namespace. Stats are clamped to 0..100. Chapters after the dream are titled 'Knot One', 'Knot Two'... - the UI can draw one new knot on a cord in the corner of the screen at each chapter title.",
+    "step_types": {
+      "narration": "{text, [bg], [sfx]} - narrator text box",
+      "dialogue": "{speaker, expression, text} - character speaks, show sprite",
+      "thought": "{text, [tone]} - Aylin's inner voice (tone: neutral | skeptic | faith)",
+      "effects": "{add:{var:+/-n}, set:{var:value}, [toast]} - change variables",
+      "choice": "{prompt, options:[{text, [requires], [lock_hint], [add], [set], goto}]} - options whose 'requires' fail are shown greyed out with lock_hint",
+      "branch": "{cases:[{if:[...], goto}], else} - first matching case wins; else may be a scene id or 'continue'",
+      "goto": "{scene}",
+      "end": "{ending_id, title}"
+    },
+    "condition_format": "{var, op, value} with op in ==, !=, >=, <=, >, <",
+    "ui_hints": {
+      "show_stat_toast_on_add": true,
+      "toast_labels": {
+        "belief": "Belief",
+        "skepticism": "Skepticism",
+        "respect": "Respect",
+        "aff_julian": "Julian",
+        "aff_theo": "Theo",
+        "bond_mira": "Mira",
+        "bond_iris": "Iris",
+        "bond_tobias": "Tobias"
+      },
+      "notebook_unlocks_when_set": [
+        "clue_retied",
+        "clue_key",
+        "clue_ledger",
+        "clue_alibi",
+        "clue_dead",
+        "clue_clinic",
+        "clue_midwife"
+      ],
+      "prologue_scene_style": "s05b_prologue is a cold open for the reader only: Aylin is NOT present and never learns of it. No music, only water and breathing. Short lines, fast. Hard cut to black, 2 seconds of silence, then s06_wake.",
+      "relationships_panel": {
+        "romance": [
+          "aff_julian",
+          "aff_theo"
+        ],
+        "friendship": [
+          "bond_mira",
+          "bond_iris",
+          "bond_tobias"
+        ],
+        "note": "Show hearts for romance and a small knot icon for friendship. In this episode both romance meters grow; no route is chosen yet."
+      },
+      "background_time_of_day": "Backgrounds are time-neutral. Tint them in the engine: 'dawn' (cool grey-blue, low contrast), 'day' (neutral), 'night' (dark blue, warm practical lights glowing). Exceptions that are fixed: maid_room_candle (night), high_pasture_dawn, sanatorium_yard_dawn, sanatorium_fire."
+    },
+    "carry_over": "Save all variables at the end of each episode and load them at the start of the next. If no save exists, use the defaults in 'variables'."
+  },
+  "stats": {
+    "belief": {
+      "label": "Belief",
+      "description": "Trust in the unseen, in patience, and in meaning beyond what can be measured.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#C9A227"
+    },
+    "skepticism": {
+      "label": "Skepticism",
+      "description": "The habit of asking, testing and refusing easy answers. A strength, not a flaw.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#2E7D9A"
+    },
+    "respect": {
+      "label": "Respect",
+      "description": "How much people trust Aylin to listen before judging.",
+      "min": 0,
+      "max": 100,
+      "start": 30,
+      "color": "#8E4B7A"
+    }
+  },
+  "variables": {
+    "belief": 40,
+    "skepticism": 40,
+    "respect": 30,
+    "bond_mira": 0,
+    "bond_iris": 0,
+    "actions_left": 3,
+    "done_knots": 0,
+    "done_ledger": 0,
+    "done_mira": 0,
+    "clue_retied": 0,
+    "clue_key": 0,
+    "clue_ledger": 0,
+    "clue_alibi": 0,
+    "clue_dead": 0,
+    "clue_clinic": 0,
+    "clue_midwife": 0,
+    "proof": 0,
+    "interpret": "",
+    "nene_reply": "",
+    "mira_tone": "",
+    "tobias_trust": "",
+    "approach": "",
+    "allies": "",
+    "adrian_helps": 0,
+    "ending": "",
+    "aff_julian": 0,
+    "aff_theo": 0,
+    "bond_tobias": 0,
+    "route": "",
+    "fire_choice": "",
+    "records_saved": 0,
+    "standoff": "",
+    "mira_alive": 1,
+    "helper": "theo",
+    "done_greta": 0,
+    "greta_trust": "",
+    "clue_sleep": 0,
+    "theo_photo": "",
+    "julian_q": "",
+    "greta_witness": 0,
+    "notebook_found": 0,
+    "done_room": 0,
+    "done_book": 0,
+    "clue_shoes": 0,
+    "clue_date": 0,
+    "page_to_iris": 0,
+    "clue_greta_past": 0,
+    "greta_scene": "",
+    "greta_victim": 0
+  },
+  "characters": {
+    "aylin": {
+      "name": "Aylin",
+      "role": "Paper conservator, 27. A small crescent-shaped birthmark on her left wrist.",
+      "expressions": [
+        "neutral",
+        "thoughtful",
+        "shocked",
+        "tearful",
+        "determined",
+        "smile",
+        "doubtful",
+        "calm",
+        "afraid"
+      ]
+    },
+    "mother": {
+      "name": "The Mother",
+      "role": "Dream. Unnamed, as in the Quran.",
+      "expressions": [
+        "afraid",
+        "steady",
+        "grieving",
+        "relieved"
+      ]
+    },
+    "sister": {
+      "name": "The Girl on the Bank",
+      "role": "Dream. Unnamed.",
+      "expressions": [
+        "neutral",
+        "alert",
+        "innocent"
+      ]
+    },
+    "queen": {
+      "name": "The Lady of the Palace",
+      "role": "Dream. Unnamed.",
+      "expressions": [
+        "neutral",
+        "tender"
+      ]
+    },
+    "servant": {
+      "name": "Servant",
+      "role": "Dream.",
+      "expressions": [
+        "afraid"
+      ]
+    },
+    "stranger": {
+      "name": "The Stranger at the Well",
+      "role": "Dream. NEVER shown from the front; silhouette/back only.",
+      "expressions": [
+        "silhouette"
+      ]
+    },
+    "nene": {
+      "name": "Nene Fatma",
+      "role": "Aylin's grandmother, retired archivist, 74",
+      "expressions": [
+        "neutral",
+        "smile",
+        "wise",
+        "worried"
+      ]
+    },
+    "leyla": {
+      "name": "Leyla",
+      "role": "The missing maid, about 50. Left-handed. In the Episode 1 prologue she appears only as 'A Woman'.",
+      "expressions": [
+        "afraid",
+        "determined",
+        "exhausted",
+        "tearful",
+        "smile"
+      ]
+    },
+    "mira": {
+      "name": "Mira",
+      "role": "Leyla's daughter, a maid at the manor, 19",
+      "expressions": [
+        "shy",
+        "guarded",
+        "angry",
+        "afraid",
+        "tearful",
+        "smile"
+      ]
+    },
+    "adrian": {
+      "name": "Adrian Voss",
+      "role": "Owner of the manor, 63. Almost never home.",
+      "expressions": [
+        "neutral",
+        "cold",
+        "tired",
+        "ashamed"
+      ]
+    },
+    "greta": {
+      "name": "Greta",
+      "role": "Housekeeper, 58",
+      "expressions": [
+        "stern",
+        "guarded",
+        "frightened"
+      ]
+    },
+    "agnes": {
+      "name": "Agnes",
+      "role": "The village midwife, 66. The whole valley calls her a saint.",
+      "expressions": [
+        "warm",
+        "motherly",
+        "neutral",
+        "cold",
+        "cornered"
+      ]
+    },
+    "tobias": {
+      "name": "Old Tobias",
+      "role": "Shepherd who talks to the stars, 81",
+      "expressions": [
+        "neutral",
+        "wise",
+        "sad",
+        "smile"
+      ]
+    },
+    "iris": {
+      "name": "Lt. Iris Calder",
+      "role": "Gendarmerie lieutenant. Precise, agnostic, dry.",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "serious",
+        "impressed",
+        "smirk"
+      ]
+    },
+    "julian": {
+      "name": "Julian Ashford",
+      "role": "Architect restoring the frescoes, 30. Calm, funny, quietly helpful, athletic. Never drinks Agnes's tea.",
+      "appearance": "Blond, short tidy hair, light stubble. Tall, athletic, broad shoulders. Day: cream or oatmeal knit jumper with sleeves pushed up, olive chinos, worn leather trail boots, simple steel watch. Work: canvas apron over a white shirt, paint on the cuffs. Outdoors: navy field jacket. Carries a small wooden prayer-bead string in his pocket.",
+      "expressions": [
+        "smile",
+        "laugh",
+        "thoughtful",
+        "shy",
+        "serious",
+        "worried",
+        "calm"
+      ]
+    },
+    "theo": {
+      "name": "Theo Voss",
+      "role": "Adrian's 'nephew', 26. Rare books and old maps. Charismatic, closed, cryptic. Left-handed.",
+      "appearance": "Dark hair, slightly long, pushed back. Grey eyes, sharp face, lean. Black leather motorcycle jacket over a charcoal roll-neck, dark straight trousers, black boots. One plain silver ring. Dark prayer beads wrapped round his left wrist. Always a small, battered book in his inside pocket.",
+      "expressions": [
+        "cold",
+        "guarded",
+        "hurt",
+        "neutral",
+        "serious",
+        "smile",
+        "smirk",
+        "soft"
+      ]
+    },
+    "driver": {
+      "name": "The Driver",
+      "role": "Agnes's silent helper. One of the two shadows from the prologue.",
+      "expressions": [
+        "silhouette"
+      ]
+    },
+    "pharaoh": {
+      "name": "Pharaoh",
+      "role": "Dream. The king of Egypt. Not a prophet; may be shown and voiced.",
+      "expressions": [
+        "cold",
+        "troubled",
+        "commanding"
+      ]
+    },
+    "haman": {
+      "name": "Haman",
+      "role": "Dream. Pharaoh's minister.",
+      "expressions": [
+        "neutral"
+      ]
+    },
+    "priest": {
+      "name": "The Old Priest",
+      "role": "Dream. Interpreter of dreams.",
+      "expressions": [
+        "afraid"
+      ]
+    },
+    "woman": {
+      "name": "A Woman",
+      "role": "Prologue. The reader does not yet know who she is.",
+      "expressions": [
+        "afraid",
+        "determined"
+      ]
+    }
+  },
+  "backgrounds": [
+    "dream_river_dawn",
+    "dream_house_empty_dawn",
+    "dream_palace_riverbank",
+    "aylin_bedroom",
+    "manor_dining_hall",
+    "high_pasture_dawn",
+    "mira_washroom",
+    "manor_archive",
+    "manor_courtyard"
+  ],
+  "scenes": {
+    "ep2_dream_bank": {
+      "chapter": 1,
+      "chapter_title": "The River",
+      "background": "dream_river_dawn",
+      "music": "dream_theme_water",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The river again. The same grey dawn, the same mist lying on the water like a sheet over something that has stopped breathing."
+        },
+        {
+          "type": "narration",
+          "text": "Far out on the current, the basket was already no bigger than a seed. The mother still knelt among the reeds, her hands open and empty. Then, slowly, as if every movement cost her something, she turned to the little girl beside her."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mother",
+          "expression": "steady",
+          "text": "Follow it. Walk along the bank. Don't run, and don't stare at it. Don't let anyone see that you are watching."
+        },
+        {
+          "type": "narration",
+          "text": "The girl nodded once. She picked a handful of reeds, as children do, and began to walk along the water's edge, humming to herself, swinging the reeds, looking at the birds, at the sky, at anything at all except the small dark shape drifting ahead of her.",
+          "source": "Quran 28:11"
+        },
+        {
+          "type": "thought",
+          "text": "She's so small. And she's all alone out there."
+        },
+        {
+          "type": "goto",
+          "scene": "ep2_dream_home"
+        }
+      ]
+    },
+    "ep2_dream_home": {
+      "chapter": 1,
+      "background": "dream_house_empty_dawn",
+      "music": "dream_theme_grief",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Then the mist closed over the river, and when it opened again, Aylin was back in the little clay house."
+        },
+        {
+          "type": "narration",
+          "text": "Nothing in the room had changed, and that was the cruelty of it. The blanket still held the small hollow where he had lain. The lamp still burned in its niche. The air still smelled of milk."
+        },
+        {
+          "type": "narration",
+          "text": "The mother came in and sat down on the floor. She picked up the cloth that had covered the basket and held it against her face, as though it were still warm."
+        },
+        {
+          "type": "narration",
+          "text": "Her heart was empty. Aylin could see it in her, the way you can see that a house is empty from the darkness of its windows. For one breath the mother half rose, and Aylin knew that she was about to run out into the street and tell the whole city: he is mine, give him back. Then something steadied her heart, the way a hand cupped around a flame steadies it against the wind, and she sat down again, and kept silent.",
+          "source": "Quran 28:10"
+        },
+        {
+          "type": "narration",
+          "text": "She wept into the cloth without a sound."
+        },
+        {
+          "type": "thought",
+          "text": "Oh Allah. Give her strength. She can't carry this alone."
+        },
+        {
+          "type": "goto",
+          "scene": "ep2_dream_palace"
+        }
+      ]
+    },
+    "ep2_dream_palace": {
+      "chapter": 1,
+      "background": "dream_palace_riverbank",
+      "music": "dream_theme_palace",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Far downstream, the river grew wide and slow and green, and ran past gardens such as Aylin had never seen: terraces of palms and pomegranates, pools lined with blue tiles, white walls glowing in the early sun."
+        },
+        {
+          "type": "narration",
+          "text": "Servants were drawing water at the steps. One of them cried out and pointed. Among the reeds, caught gently as if someone had placed it there, lay a basket."
+        },
+        {
+          "type": "narration",
+          "text": "They lifted it out. One of them drew back the cloth, and every face went white. They knew the king's order. Then the dream, gently, turned Aylin's eyes away, and she never saw what they saw."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "servant",
+          "expression": "afraid",
+          "text": "My lady... it is one of them. The order..."
+        },
+        {
+          "type": "narration",
+          "text": "A woman had come down the garden steps. She was dressed in fine white linen, and gold shone at her throat, but it was her face that Aylin would remember: a face that had been sad for a long time, and had grown used to it."
+        },
+        {
+          "type": "narration",
+          "text": "She looked into the basket. And the sadness went out of her face like a shadow going out of a room when a lamp is lit."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "queen",
+          "expression": "tender",
+          "text": "Do not kill him. He may be a joy to my eyes, and to yours. Perhaps he will be of use to us, or we may take him as a son.",
+          "source": "Quran 28:9"
+        },
+        {
+          "type": "narration",
+          "text": "And so the child the king had hunted through every house in the land was carried, in the arms of the king's own wife, into the king's own palace.",
+          "source": "Quran 28:8"
+        },
+        {
+          "type": "thought",
+          "text": "Here? Of all the places in the world... here?"
+        },
+        {
+          "type": "narration",
+          "text": "Beyond the garden wall, half hidden behind a fig tree, a little girl was looking up at a bird. Only Aylin could see how tightly her small hands were clenched around the reeds."
+        },
+        {
+          "type": "goto",
+          "scene": "ep2_dream_return"
+        }
+      ]
+    },
+    "ep2_dream_return": {
+      "chapter": 1,
+      "background": "dream_palace_riverbank",
+      "music": "dream_theme_hope",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "The palace sent for nurses. They came one after another, the best in the city, and one after another they went away again. The child would not feed from any of them. He turned his head away and cried, and the whole palace grew anxious at the sound.",
+          "source": "Quran 28:12"
+        },
+        {
+          "type": "narration",
+          "text": "Then the girl stepped out from behind the fig tree, as lightly as a stranger who has had a helpful idea."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "sister",
+          "expression": "innocent",
+          "text": "Shall I show you a family who will nurse him for you, and take good care of him?"
+        },
+        {
+          "type": "narration",
+          "text": "A hundred eyes turned to her. A hundred ways for it all to go wrong. Then the lady, worn out with worry and tenderness, said simply: take us to them."
+        },
+        {
+          "type": "narration",
+          "text": "The clay house. The door opened."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin would never be able to tell anyone what happened to the mother's face in that moment. It was not joy, exactly. It was a whole body remembering how to breathe."
+        },
+        {
+          "type": "narration",
+          "text": "So her son was returned to her, that her eyes might be comforted, and that she might not grieve, and that she might know that the promise of Allah is true.",
+          "source": "Quran 28:13"
+        },
+        {
+          "type": "thought",
+          "text": "He's back. Alhamdulillah, he's back..."
+        },
+        {
+          "type": "narration",
+          "text": "The room began to ripple, and the sound of the river became the sound of rain on a slate roof."
+        },
+        {
+          "type": "goto",
+          "scene": "e2_wake"
+        }
+      ]
+    },
+    "e2_wake": {
+      "chapter": 2,
+      "chapter_title": "Seven Knots",
+      "background": "aylin_bedroom",
+      "music": "morning_quiet",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "She woke with the page still in her hand, creased where her fingers had closed on it in her sleep."
+        },
+        {
+          "type": "narration",
+          "text": "The call to prayer rose thin and far from the village below. She prayed by the window, and afterwards stayed on her knees a long time, looking at the grey sky and not asking for anything, because she did not yet know what to ask."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "A date, a sum, a letter. Not a list of servants. A list of sales. Someone in this valley has been selling children for twenty-seven years, and writing it down."
+        },
+        {
+          "type": "thought",
+          "text": "And somewhere there is the rest of the notebook."
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you do with the page?",
+          "options": [
+            {
+              "text": "Show it to Lieutenant Calder at once.",
+              "add": {
+                "skepticism": 1,
+                "bond_iris": 1
+              },
+              "set": {
+                "page_to_iris": 1
+              },
+              "goto": "e2_iris_page"
+            },
+            {
+              "text": "Keep it hidden. You don't yet know who in this house you can trust.",
+              "add": {
+                "belief": 1
+              },
+              "goto": "s12_tobias"
+            }
+          ]
+        }
+      ]
+    },
+    "e2_iris_page": {
+      "chapter": 2,
+      "background": "manor_dining_hall",
+      "music": "investigation_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Iris read the page twice, standing by the tall window of the dining hall, her coffee going cold in her other hand. Then she photographed it, front and back, and handed it back."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "iris",
+          "expression": "serious",
+          "text": "Keep the original on you. Don't leave it in your room. And Aylin? Whoever wrote this has been careful for twenty-seven years. Careful people don't stop being careful because a conservator turns up."
+        },
+        {
+          "type": "goto",
+          "scene": "s12_tobias"
+        }
+      ]
+    },
+    "s12_tobias": {
+      "chapter": 3,
+      "background": "high_pasture_dawn",
+      "music": "pasture_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Dawn on the high pasture above the manor. Julian had insisted on coming, and Theo had simply appeared at the gate with his hands in his pockets, and so the three of them climbed together through the wet grass, nobody saying very much."
+        },
+        {
+          "type": "narration",
+          "text": "The mist lay in the hollows like milk in a saucer, and sheep bells sounded out of it from every side. On a flat rock at the edge of the slope sat an old man in a felt cloak, looking east, to where the last stars had just gone out."
+        },
+        {
+          "type": "narration",
+          "text": "Old Tobias. The village laughed at him because he talked to the Pleiades. Nobody asked him anything any more."
+        },
+        {
+          "type": "thought",
+          "text": "In the dream, he asked first. Maybe I should too."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you approach him?",
+          "options": [
+            {
+              "text": "Help him round up the sheep that have strayed, then ask how he is.",
+              "add": {
+                "respect": 1
+              },
+              "set": {
+                "tobias_trust": "high"
+              },
+              "goto": "s12b_testimony"
+            },
+            {
+              "text": "Sit down beside him and ask him about the stars.",
+              "add": {
+                "belief": 1
+              },
+              "set": {
+                "tobias_trust": "high"
+              },
+              "goto": "s12b_testimony"
+            },
+            {
+              "text": "Ask him straight out what he knows about the missing maids.",
+              "add": {
+                "skepticism": 1
+              },
+              "set": {
+                "tobias_trust": "low"
+              },
+              "goto": "s12b_testimony"
+            }
+          ]
+        }
+      ]
+    },
+    "s12b_testimony": {
+      "chapter": 3,
+      "background": "high_pasture_dawn",
+      "steps": [
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "speaker": "tobias",
+          "expression": "wise",
+          "text": "The Star Bride. An ugly old custom. They took a girl only in a year when the Seven Sisters rose bright and clear before dawn in June, because that meant rain and a good harvest. The last man who kept it was Anselm the stonemason. He died fifteen years ago. I carried his coffin myself."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "speaker": "tobias",
+          "expression": "sad",
+          "text": "But somebody still asks me every June how the Sisters look. Somebody who brings me tea. And on the nights the girls vanish, a car goes up the old road to the sanatorium with its lights off."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "speaker": "tobias",
+          "expression": "sad",
+          "text": "And every spring after, a fine car goes up that road. And comes down again with a baby crying inside."
+        },
+        {
+          "type": "effects",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "set": {
+            "clue_dead": 1,
+            "clue_clinic": 1
+          },
+          "add": {
+            "proof": 2,
+            "bond_tobias": 1
+          },
+          "toast": "Clue: the custom is dead. The sanatorium isn't."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "low"
+            }
+          ],
+          "speaker": "tobias",
+          "expression": "neutral",
+          "text": "Missing maids? The stars took them, girl. That's what everyone says. Ask everyone."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "low"
+            }
+          ],
+          "text": "He turned back to the east, and did not say another word. Only as they were leaving did he call after them, without turning round: 'Anselm is fifteen years dead. Whoever's doing it now, it isn't him.'"
+        },
+        {
+          "type": "effects",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "low"
+            }
+          ],
+          "set": {
+            "clue_dead": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Clue: the Star Bride custom died fifteen years ago"
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "text": "Somebody who brings him tea."
+        },
+        {
+          "type": "narration",
+          "text": "As they turned to go, Tobias squinted at Julian for a long moment."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "tobias",
+          "expression": "wise",
+          "text": "You have a look of someone, son. I can't think who."
+        },
+        {
+          "type": "narration",
+          "text": "Julian smiled, and said nothing, and walked down the hill a little faster than the others."
+        },
+        {
+          "type": "goto",
+          "scene": "e2_knots"
+        }
+      ]
+    },
+    "e2_knots": {
+      "chapter": 2,
+      "background": "mira_washroom",
+      "music": "investigation_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Mira took the necklace off slowly, as though she were handing over something that was still part of her body. Aylin spread a clean white towel on the washroom bench and bent over the cord with her loupe. Theo leaned in the doorway, arms folded."
+        },
+        {
+          "type": "narration",
+          "text": "Twelve knots. Seven small ones huddled together. One tied backwards, with a single strand of green wool worked in beside it. And four larger knots, clumsy, all of them close to the clasp."
+        },
+        {
+          "type": "narration",
+          "text": "The seven small knots were tied left over right, and the wool itself was spun so that its twist ran one way along the cord, the way a left hand spins. The four large ones were tied right over left."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "shocked",
+          "text": "Mira, was your mother left-handed?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mira",
+          "expression": "guarded",
+          "text": "Yes. Why?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mira",
+          "expression": "shy",
+          "text": "Greta says the four big ones are old valley knots. But Mum never taught me those.",
+          "if": [
+            {
+              "var": "clue_key",
+              "op": "==",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "clue_key",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "speaker": "mira",
+          "expression": "shy",
+          "text": "She taught me a knot game when I was little. A small knot is one. A big knot is a person. A backwards knot means 'not'. Greta says these four big ones are old valley knots. But I don't know them. Mum never taught me those."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_key": 1
+          }
+        },
+        {
+          "type": "narration",
+          "text": "Aylin bent closer. Beside one of the four large knots, the wool was crinkled in tiny zigzags, the way paper keeps the creases of a fold long after it has been smoothed flat. The marks of an older knot, untied."
+        },
+        {
+          "type": "narration",
+          "text": "She did what she would have done with a folded letter. She followed the creases with the tip of a needle, one by one, and in her head she tied them again, the way they had been tied before."
+        },
+        {
+          "type": "narration",
+          "text": "The old knot had been a big one. A person. And it had a loop in the middle of it, round and hollow, like a little cradle."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "thoughtful",
+          "text": "Mira. Did your mother have special knots for particular people?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "mira",
+          "expression": "shy",
+          "text": "Yes. One for me. One for Grandmother. One for the imam. That one, with the loop... I don't know that one. She never used it."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Seven women. Not the fields. And a person she never named to her daughter. Somebody right-handed untied that person, and tied four new knots in its place, and then told Mira what they meant."
+        },
+        {
+          "type": "narration",
+          "text": "In the doorway, Theo had crouched to retie his boot. Left over right, without looking. Aylin noticed it, and filed it away, and did not know yet why."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_retied": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Clue: the cradle knot was untied and replaced"
+        },
+        {
+          "type": "choice",
+          "prompt": "Mira is watching your face.",
+          "options": [
+            {
+              "text": "Tell her the truth: someone changed her mother's message.",
+              "add": {
+                "respect": 1,
+                "bond_mira": 1
+              },
+              "goto": "e2_ledger"
+            },
+            {
+              "text": "'Nothing yet.' Don't frighten her until you're sure.",
+              "add": {
+                "skepticism": 1
+              },
+              "goto": "e2_ledger"
+            }
+          ]
+        }
+      ]
+    },
+    "e2_ledger": {
+      "chapter": 2,
+      "background": "manor_archive",
+      "music": "stillness_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Back in the archive, Julian held the ladder again while she pulled down the older volumes. They worked in silence, the comfortable kind."
+        },
+        {
+          "type": "narration",
+          "text": "Seven maids who had 'left'. Seven different years. And every one of them in the last week of June."
+        },
+        {
+          "type": "narration",
+          "text": "The harvest book beside them: each of those years, a rich harvest. And in the margin of one of the oldest pages, in faded pencil: 'Star Bride. Only in a year the Seven Sisters promise.'"
+        },
+        {
+          "type": "narration",
+          "text": "Then the household accounts. Every summer, the same entry in Adrian Voss's own hand: generator diesel, purchased again. Far more than one generator could ever burn. And beside the accounts, his train tickets. On every one of those seven nights, he had been away."
+        },
+        {
+          "type": "narration",
+          "text": "And one more thing, on a page twenty-five years old, in an older housekeeper's hand: 'Greta, kitchen maid, sixteen. Left of her own accord.' And a year later, on another page: 'Greta returned. Taken back.'"
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Greta was one of them. She left, the way the others left. And she is the only one who ever came back."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_ledger": 1,
+            "clue_alibi": 1,
+            "clue_greta_past": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Clue: Greta 'left' once too, and came back"
+        },
+        {
+          "type": "goto",
+          "scene": "s12c_afternoon"
+        }
+      ]
+    },
+    "s12c_afternoon": {
+      "chapter": 3,
+      "background": "manor_courtyard",
+      "music": "evening_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "In the afternoon the sun came out for the first time since she had arrived, and the wet slates of the roofs began to steam. In the courtyard, Theo was crouched beside his motorcycle with a wrench, a book lying open on the seat."
+        },
+        {
+          "type": "goto",
+          "scene": "af_theo"
+        }
+      ]
+    },
+    "af_theo": {
+      "chapter": 3,
+      "background": "manor_courtyard",
+      "music": "romance_mystery",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "A gust of wind came over the wall. The book slid off the seat and fell open on the wet stones, and something slipped out from between its pages and landed at Aylin's feet, face up."
+        },
+        {
+          "type": "narration",
+          "text": "A small square photograph. A polaroid, its white frame yellowed with age. A newborn baby wrapped in a plain grey blanket."
+        },
+        {
+          "type": "narration",
+          "text": "The same frame. The same blanket. The same grey light, from what looked like the same window."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin's hand went to her own bag before she could stop it, to the envelope inside, as if to make sure her own photograph was still there."
+        },
+        {
+          "type": "narration",
+          "text": "Theo had gone completely still, the wrench in his hand."
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you do?",
+          "options": [
+            {
+              "text": "Pick it up, slip it back between the pages, and hand him the book without a word.",
+              "add": {
+                "aff_theo": 1
+              },
+              "set": {
+                "theo_photo": "silent"
+              },
+              "goto": "af_theo_b"
+            },
+            {
+              "text": "Ask him where he got it.",
+              "add": {
+                "skepticism": 1
+              },
+              "set": {
+                "theo_photo": "asked"
+              },
+              "goto": "af_theo_b"
+            }
+          ]
+        }
+      ]
+    },
+    "af_theo_b": {
+      "chapter": 3,
+      "background": "manor_courtyard",
+      "music": "romance_mystery",
+      "steps": [
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "theo_photo",
+              "op": "==",
+              "value": "silent"
+            }
+          ],
+          "text": "He took the book from her. For a long moment he did not say anything at all. Then, very quietly:"
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "theo_photo",
+              "op": "==",
+              "value": "silent"
+            }
+          ],
+          "speaker": "theo",
+          "expression": "soft",
+          "text": "Thank you."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "theo_photo",
+              "op": "==",
+              "value": "silent"
+            }
+          ],
+          "text": "It was the first time she had heard him say anything without an edge on it."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "theo_photo",
+              "op": "==",
+              "value": "asked"
+            }
+          ],
+          "text": "He took the photograph out of her fingers, not roughly, but very firmly, and put it inside his jacket, against his chest."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "theo_photo",
+              "op": "==",
+              "value": "asked"
+            }
+          ],
+          "speaker": "theo",
+          "expression": "cold",
+          "text": "You didn't see that."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "theo",
+          "expression": "guarded",
+          "text": "The knots on that girl's necklace. Not all of them were tied by the same hand. Be careful who you show it to. Not everyone who's kind to you here is your friend."
+        },
+        {
+          "type": "thought",
+          "text": "The same frame. The same blanket. He has one too. And he asked me last night whether rubbed-out pencil can still be read."
+        },
+        {
+          "type": "narration",
+          "text": "From the courtyard she could see the orchard below. Julian was standing under the apple trees, and in front of him, small and round and grey, stood Agnes. She was speaking. He was not. Then he turned and walked away from her, stiffly, the way people walk when they are holding something in."
+        },
+        {
+          "type": "goto",
+          "scene": "af_julian"
+        }
+      ]
+    },
+    "af_julian": {
+      "chapter": 3,
+      "background": "manor_courtyard",
+      "music": "romance_soft",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "She found him behind the stables, splitting logs in his shirtsleeves, steady as a clock. Each log stood up on the block, and the axe came down, and the two halves fell apart cleanly, as if they had only been waiting for permission."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "doubtful",
+          "text": "What did Agnes want?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "laugh",
+          "text": "To know whether I was eating properly. She asks everyone. The whole valley's grandmother."
+        },
+        {
+          "type": "narration",
+          "text": "He swung the axe again. The log split. His knuckles were white on the handle."
+        },
+        {
+          "type": "narration",
+          "text": "Then he glanced at her bag. One of the straps had torn half through. Without a word he took it from her, sat down on the chopping block, pulled a needle and thread from his jacket pocket, and stitched it in about forty seconds."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "smile",
+          "text": "You carry a sewing kit?"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "julian",
+          "expression": "smile",
+          "text": "I fix ceilings. You'd be surprised how often I need a needle."
+        },
+        {
+          "type": "narration",
+          "text": "He handed the bag back. It felt a little heavier than before. She did not stop to wonder why."
+        },
+        {
+          "type": "choice",
+          "prompt": "Do you say anything?",
+          "options": [
+            {
+              "text": "Let it go, and ask him to show you how to split a log.",
+              "add": {
+                "aff_julian": 1
+              },
+              "goto": "af_julian_b"
+            },
+            {
+              "text": "Tell him you saw his hands on the axe after she left.",
+              "add": {
+                "aff_julian": 1,
+                "skepticism": 1
+              },
+              "goto": "af_julian_b"
+            }
+          ]
+        }
+      ]
+    },
+    "af_julian_b": {
+      "chapter": 3,
+      "background": "manor_courtyard",
+      "music": "romance_soft",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "He looked at her for a long moment. Then he laughed, and told her about the goat in the stables, which had eaten one of his sketchbooks and half of another, and she laughed until her eyes watered, and the moment was gone, as he had meant it to be."
+        },
+        {
+          "type": "thought",
+          "text": "He's very good at that. Making a door look like a wall."
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you do with the rest of the afternoon?",
+          "options": [
+            {
+              "text": "Take some bread and cheese up to old Tobias.",
+              "goto": "af_tobias"
+            },
+            {
+              "text": "Go back to the archive and think.",
+              "add": {
+                "skepticism": 1
+              },
+              "goto": "e2_suspect"
+            }
+          ]
+        }
+      ]
+    },
+    "af_tobias": {
+      "chapter": 3,
+      "background": "high_pasture_dawn",
+      "music": "friendship_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Tobias tore the bread in two with his big cracked hands and gave her the larger half without asking."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "tobias",
+          "expression": "smile",
+          "text": "Nobody's brought me lunch since my wife died. You'll make an old man soft."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "tobias",
+          "expression": "wise",
+          "text": "The stars don't lie. People do. Watch the people, not the sky."
+        },
+        {
+          "type": "effects",
+          "add": {
+            "bond_tobias": 1
+          },
+          "toast": "Tobias: friendship grows"
+        },
+        {
+          "type": "goto",
+          "scene": "e2_suspect"
+        }
+      ]
+    },
+    "e2_suspect": {
+      "chapter": 3,
+      "chapter_title": "The Wrong Door",
+      "background": "manor_archive",
+      "music": "investigation_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "By evening the shape of it lay on the archive table in front of her, and every line on it led to one door."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "Greta burned the room; her hands smelled of diesel. Greta keeps every key in this house. Greta wrote 'Left of her own accord' over the word 'Missing'. Greta writes with her right hand, and the knots were retied by a right hand. And twenty-five years ago Greta left, the way the seven left, and Greta came back."
+        },
+        {
+          "type": "thought",
+          "tone": "faith",
+          "text": "It fits. It fits too well. Fear fits too, and she is frightened."
+        },
+        {
+          "type": "choice",
+          "prompt": "Greta is laying the table for dinner. What do you do?",
+          "options": [
+            {
+              "text": "Confront her now, in front of everyone. Make her answer.",
+              "add": {
+                "skepticism": 1,
+                "respect": -1
+              },
+              "set": {
+                "greta_scene": "public"
+              },
+              "goto": "e2_greta_truth_public"
+            },
+            {
+              "text": "Take her aside, somewhere quiet, and ask her what happened to her twenty-five years ago.",
+              "add": {
+                "respect": 1
+              },
+              "set": {
+                "greta_scene": "private"
+              },
+              "goto": "e2_greta_truth"
+            }
+          ]
+        }
+      ]
+    },
+    "e2_greta_truth": {
+      "chapter": 3,
+      "background": "mira_washroom",
+      "music": "tension_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_scene",
+              "op": "==",
+              "value": "public"
+            }
+          ],
+          "text": "The dining hall went silent around them. Every guest turned. Somewhere a fork touched a plate and stopped. Greta stood with a stack of plates in her hands and her face went from white to grey."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_scene",
+              "op": "==",
+              "value": "private"
+            }
+          ],
+          "text": "The linen room. The door closed. The smell of soap and ironing. Greta stood with her back against the shelves of folded sheets as if they were the only thing holding her up."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "determined",
+          "text": "Twenty-five years ago you left this house. A year later you came back. Where were you, Greta?"
+        },
+        {
+          "type": "narration",
+          "text": "For a long moment the housekeeper said nothing. Then something inside her that had been holding for twenty-five years simply gave way."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "greta",
+          "expression": "frightened",
+          "text": "I was sixteen. I was going to have a baby, and I wasn't married, and in this valley that's the end of a girl. Someone said she'd help me. Somewhere quiet, up the mountain. A safe birth."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "greta",
+          "expression": "frightened",
+          "text": "It was a girl. I heard her cry. In the morning they told me she'd died in the night. They gave me money and told me to go far away and never speak of it. I came back instead, because I had nowhere else. And she said if I ever told anyone, the whole valley would know what I was."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "shocked",
+          "text": "Who, Greta? Who is 'she'?"
+        },
+        {
+          "type": "narration",
+          "text": "Greta shook her head. Her lips moved, but no name came out of them."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "greta",
+          "expression": "frightened",
+          "text": "I burned that room because I was told to. I wrote what I was told to write. I gave that poor girl her mother's necklace back, the way I was told to. I've done what I was told for twenty-five years. I can't. I can't say it."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_scene",
+              "op": "==",
+              "value": "public"
+            }
+          ],
+          "text": "She put the plates down very carefully on the table, and walked out of the hall, and nobody stopped her. At the far end of the table, someone set down a teapot without a sound."
+        },
+        {
+          "type": "thought",
+          "text": "Not Greta. Greta is one of the seven. Greta is what's left of a girl who was told her baby died."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "greta_victim": 1
+          },
+          "toast": "Greta was one of the girls"
+        },
+        {
+          "type": "goto",
+          "scene": "e2_deduce"
+        }
+      ]
+    },
+    "e2_greta_truth_public": {
+      "chapter": 3,
+      "background": "manor_dining_hall",
+      "music": "tension_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_scene",
+              "op": "==",
+              "value": "public"
+            }
+          ],
+          "text": "The dining hall went silent around them. Every guest turned. Somewhere a fork touched a plate and stopped. Greta stood with a stack of plates in her hands and her face went from white to grey."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "determined",
+          "text": "Twenty-five years ago you left this house. A year later you came back. Where were you, Greta?"
+        },
+        {
+          "type": "narration",
+          "text": "For a long moment the housekeeper said nothing. Then something inside her that had been holding for twenty-five years simply gave way."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "greta",
+          "expression": "frightened",
+          "text": "I was sixteen. I was going to have a baby, and I wasn't married, and in this valley that's the end of a girl. Someone said she'd help me. Somewhere quiet, up the mountain. A safe birth."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "greta",
+          "expression": "frightened",
+          "text": "It was a girl. I heard her cry. In the morning they told me she'd died in the night. They gave me money and told me to go far away and never speak of it. I came back instead, because I had nowhere else. And she said if I ever told anyone, the whole valley would know what I was."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "shocked",
+          "text": "Who, Greta? Who is 'she'?"
+        },
+        {
+          "type": "narration",
+          "text": "Greta shook her head. Her lips moved, but no name came out of them."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "greta",
+          "expression": "frightened",
+          "text": "I burned that room because I was told to. I wrote what I was told to write. I gave that poor girl her mother's necklace back, the way I was told to. I've done what I was told for twenty-five years. I can't. I can't say it."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "greta_scene",
+              "op": "==",
+              "value": "public"
+            }
+          ],
+          "text": "She put the plates down very carefully on the table, and walked out of the hall, and nobody stopped her. At the far end of the table, someone set down a teapot without a sound."
+        },
+        {
+          "type": "thought",
+          "text": "Not Greta. Greta is one of the seven. Greta is what's left of a girl who was told her baby died."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "greta_victim": 1
+          },
+          "toast": "Greta was one of the girls"
+        },
+        {
+          "type": "goto",
+          "scene": "e2_deduce"
+        }
+      ]
+    },
+    "e2_deduce": {
+      "chapter": 3,
+      "background": "manor_archive",
+      "music": "investigation_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Back in the archive, Aylin did not try to think. She let everything lie side by side on the table, the way she would lay out the torn pieces of a page, and waited for the edges to find each other."
+        },
+        {
+          "type": "thought",
+          "tone": "skeptic",
+          "text": "'I was going to have a baby.' Strong. Healthy. Well-fed. Not plump. Pregnant. Every one of the seven."
+        },
+        {
+          "type": "thought",
+          "text": "Someone said she'd help me. Somewhere quiet, up the mountain. A safe birth."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "clue_clinic",
+              "op": "==",
+              "value": 1
+            }
+          ],
+          "text": "A car without lights in June. A baby coming down the road every spring."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "clue_sleep",
+              "op": "==",
+              "value": 1
+            }
+          ],
+          "text": "Mira slept like a stone the night her mother was taken. She, who wakes at a cough."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "tobias_trust",
+              "op": "==",
+              "value": "high"
+            }
+          ],
+          "text": "Somebody brings old Tobias tea every June, and asks him how the stars look."
+        },
+        {
+          "type": "thought",
+          "text": "That smell in my room. Sweet, warm, green. Like a summer afternoon."
+        },
+        {
+          "type": "thought",
+          "text": "A loop in the middle of a knot. Round and hollow. Like a cradle."
+        },
+        {
+          "type": "narration",
+          "text": "And all at once the edges met, and there was only one picture, and it had been sitting at the dinner table every night, pouring tea."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "shocked",
+          "text": "The woman who catches the babies."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "shocked",
+          "text": "Agnes."
+        },
+        {
+          "type": "effects",
+          "set": {
+            "clue_midwife": 1
+          },
+          "add": {
+            "proof": 1
+          },
+          "toast": "Case solved: the midwife is behind the disappearances"
+        },
+        {
+          "type": "goto",
+          "scene": "e2_ending"
+        }
+      ]
+    },
+    "e2_ending": {
+      "chapter": 3,
+      "background": "manor_archive",
+      "music": "reveal_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "On the corner of the table stood an empty cup. An hour ago Agnes had brought linden tea up to the archive herself. 'You work too hard, dear.' It had tasted faintly bitter at the bottom, and Aylin had thought it was the cold, and drunk it anyway."
+        },
+        {
+          "type": "narration",
+          "text": "She snatched up her notebook and ran for the stairs. She had to find the lieutenant. She had to warn Mira. Julian had gone down to the village for the night prayer; Theo's motorcycle was gone from the courtyard. There was no one else."
+        },
+        {
+          "type": "narration",
+          "text": "The washroom. Sheets hanging on the line. Water running in the channel under the floor.",
+          "bg": "mira_washroom"
+        },
+        {
+          "type": "narration",
+          "text": "No Mira."
+        },
+        {
+          "type": "narration",
+          "text": "On her folded apron lay a note in a careful, frightened hand: 'Auntie Agnes says the knots mean the high stone above the old sanatorium. Tonight, alone. Mum is waiting. Don't tell anyone or they'll scare her off.'"
+        },
+        {
+          "type": "narration",
+          "text": "Behind her, the washroom door creaked."
+        },
+        {
+          "type": "narration",
+          "text": "Agnes stood in the doorway, her basket on her arm. The same kind face. The same soft voice."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "agnes",
+          "expression": "motherly",
+          "text": "Looking for Mira, dear? She's gone to see her mother. Such a good girl."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "greta_scene",
+              "op": "==",
+              "value": "public"
+            }
+          ],
+          "speaker": "agnes",
+          "expression": "neutral",
+          "text": "You made quite a scene with poor Greta at dinner. I was standing right there with the teapot. You didn't even look at me."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "greta_scene",
+              "op": "!=",
+              "value": "public"
+            },
+            {
+              "var": "greta_trust",
+              "op": "==",
+              "value": "pressed"
+            }
+          ],
+          "speaker": "agnes",
+          "expression": "neutral",
+          "text": "Greta came running to me yesterday. You frightened her, asking about diesel and necklaces. She's always been easy to frighten."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "greta_scene",
+              "op": "!=",
+              "value": "public"
+            },
+            {
+              "var": "greta_trust",
+              "op": "!=",
+              "value": "pressed"
+            }
+          ],
+          "speaker": "agnes",
+          "expression": "neutral",
+          "text": "You had one of my photographs, dear. I was so hoping you wouldn't."
+        },
+        {
+          "type": "narration",
+          "text": "The floor tilted. Aylin reached for the edge of the stone trough, and her hand closed on nothing."
+        },
+        {
+          "type": "thought",
+          "text": "The bitter taste at the bottom of the cup."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "agnes",
+          "expression": "cold",
+          "text": "Linden. And a little something for sleep. By morning, dear, it won't matter what you know."
+        },
+        {
+          "type": "narration",
+          "text": "The door closed. A key turned in the lock."
+        },
+        {
+          "type": "narration",
+          "text": "Aylin slid down the cold wall. The last thing she heard was the water in the channel under the floor, running and running, carrying everything away."
+        },
+        {
+          "type": "narration",
+          "text": "Far up the mountain, a small light was climbing toward the old sanatorium."
+        },
+        {
+          "type": "end",
+          "ending_id": "ep2_end",
+          "title": "End of Episode 2: Seven Knots. To be continued..."
+        }
+      ]
+    }
+  }
+}

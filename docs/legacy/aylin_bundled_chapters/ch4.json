@@ -1,0 +1,453 @@
+{
+  "meta": {
+    "id": "aylin_river_and_well",
+    "title": "The River Remembers",
+    "subtitle": "Aylin and the Page That Floated",
+    "version": "1.1",
+    "language": "en",
+    "genre": [
+      "mystery",
+      "slow-burn drama",
+      "spiritual",
+      "detective"
+    ],
+    "estimated_playtime_minutes": 38,
+    "start_scene": "s14_discovery"
+  },
+  "stats": {
+    "belief": {
+      "label": "Belief",
+      "description": "Trust in the unseen, in patience, and in meaning beyond what can be measured.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#C9A227"
+    },
+    "skepticism": {
+      "label": "Skepticism",
+      "description": "The habit of asking, testing and refusing easy answers. A strength, not a flaw.",
+      "min": 0,
+      "max": 100,
+      "start": 40,
+      "color": "#2E7D9A"
+    },
+    "respect": {
+      "label": "Respect",
+      "description": "How much people trust Aylin to listen before judging.",
+      "min": 0,
+      "max": 100,
+      "start": 30,
+      "color": "#8E4B7A"
+    }
+  },
+  "variables": {
+    "belief": 40,
+    "skepticism": 40,
+    "respect": 30,
+    "bond_idris": 0,
+    "bond_deniz": 0,
+    "actions_left": 2,
+    "done_lab": 0,
+    "done_watch": 0,
+    "done_idris": 0,
+    "clue_paper": 0,
+    "clue_stitch": 0,
+    "clue_night": 0,
+    "clue_witness": 0,
+    "clue_water": 0,
+    "proof": 0,
+    "interpret": "",
+    "nene_reply": "",
+    "idris_tone": "",
+    "zeynep_trust": "",
+    "approach": "",
+    "allies": "",
+    "page_in_place": 1
+  },
+  "characters": {
+    "aylin": {
+      "name": "Aylin",
+      "role": "Paper conservator, 27",
+      "expressions": [
+        "neutral",
+        "thoughtful",
+        "shocked",
+        "tearful",
+        "determined",
+        "smile",
+        "doubtful",
+        "calm"
+      ]
+    },
+    "idris": {
+      "name": "Idris",
+      "role": "Ebru (paper marbling) master and conservator, 31",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "warm",
+        "hurt",
+        "relieved"
+      ]
+    },
+    "deniz": {
+      "name": "Deniz Arslan",
+      "role": "Document examiner for the insurer, agnostic, precise",
+      "expressions": [
+        "neutral",
+        "guarded",
+        "smirk",
+        "impressed",
+        "serious"
+      ]
+    },
+    "haluk": {
+      "name": "Haluk Aras",
+      "role": "The foundation's lawyer, 56",
+      "expressions": [
+        "warm",
+        "neutral",
+        "uneasy",
+        "cornered",
+        "bitter"
+      ]
+    }
+  },
+  "backgrounds": [
+    "ebru_workshop_night",
+    "library_night_planning",
+    "police_station"
+  ],
+  "scenes": {
+    "s14_discovery": {
+      "chapter": 4,
+      "chapter_title": "The Sister's Patience",
+      "background": "ebru_workshop_night",
+      "music": "investigation_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "After closing, Aylin lets herself into the workshop with the key that hangs on the porter's board for conservators."
+        },
+        {
+          "type": "narration",
+          "text": "Hundreds of marbled sheets dry on the racks: blue, oxblood, a green like the inside of a wave. She lifts them one by one, the way she once lifted a river with her hands in a dream."
+        },
+        {
+          "type": "narration",
+          "text": "Third rack, between two green sheets: a leaf of old linen paper. In the corner, a mark she has seen only in photographs of 1892: the foundation's stamp."
+        },
+        {
+          "type": "narration",
+          "text": "The original page 41. In the founder's cramped hand: the endowment shall not be sold, exchanged or abandoned, so long as a hungry person knocks at its door."
+        },
+        {
+          "type": "thought",
+          "text": "Hidden in the one room where a gentle man teaches children to float colour on water. Someone didn't just steal a page. They arranged for a good man to be found holding it."
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "belief",
+              "op": ">=",
+              "value": 50
+            }
+          ],
+          "tone": "faith",
+          "text": "It was given to the water, and the water kept it. Nene, how did you know?"
+        },
+        {
+          "type": "thought",
+          "if": [
+            {
+              "var": "skepticism",
+              "op": ">=",
+              "value": 50
+            }
+          ],
+          "tone": "skeptic",
+          "text": "Every fact says the same thing. I hate how neatly it fits. Neatness is also what forgers do."
+        },
+        {
+          "type": "narration",
+          "text": "Her phone buzzes. Deniz: 'Anonymous tip received. Inspection of Idris's workshop tomorrow, 21:00. The tip says only 'the workshop', nothing more. Haluk insists on attending as foundation counsel.'"
+        },
+        {
+          "type": "thought",
+          "text": "The man who planted it will walk in with the insurer and 'discover' it. Which means he'll walk in knowing exactly where to look."
+        },
+        {
+          "type": "choice",
+          "prompt": "What do you do with the page?",
+          "options": [
+            {
+              "text": "Take it straight to the police tonight.",
+              "set": {
+                "page_in_place": 0
+              },
+              "add": {
+                "skepticism": 2
+              },
+              "goto": "s_rush"
+            },
+            {
+              "text": "Put it back exactly where it was, and watch, like the girl on the riverbank. Plan it with Idris and Deniz.",
+              "requires": [
+                {
+                  "var": "respect",
+                  "op": ">=",
+                  "value": 38
+                }
+              ],
+              "lock_hint": "They won't follow a plan from someone they don't trust yet. (Respect 38 needed)",
+              "set": {
+                "page_in_place": 1,
+                "allies": "team"
+              },
+              "add": {
+                "skepticism": 1,
+                "belief": 1
+              },
+              "goto": "s15a_plan_team"
+            },
+            {
+              "text": "Sit in the quiet, ask for guidance, and decide by yourself. Put it back; tell no one.",
+              "set": {
+                "page_in_place": 1,
+                "allies": "alone"
+              },
+              "add": {
+                "belief": 3
+              },
+              "goto": "s15b_plan_alone"
+            }
+          ]
+        }
+      ]
+    },
+    "s15a_plan_team": {
+      "chapter": 4,
+      "background": "library_night_planning",
+      "music": "plan_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "Midnight. The reading room. Three desk lamps, one thermos of tea Idris insists on pouring."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "page_in_place",
+              "op": "==",
+              "value": 0
+            }
+          ],
+          "speaker": "deniz",
+          "expression": "serious",
+          "text": "The page is in evidence at the precinct. Haluk doesn't know that yet. He'll still come at nine to 'discover' what he planted. Let him look for it."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "deniz",
+          "expression": "guarded",
+          "text": "Let me be honest. I don't believe your dream told you anything. I believe you can read thread. Show me your notes."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "aylin",
+          "expression": "calm",
+          "text": "The dream told me nothing. My grandmother taught me to listen to it. What I did with the listening is the part that matters."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "belief",
+              "op": ">=",
+              "value": 50
+            }
+          ],
+          "speaker": "idris",
+          "expression": "warm",
+          "text": "Whoever sends a dream, the habit of noticing is a gift."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "belief",
+              "op": ">=",
+              "value": 50
+            }
+          ],
+          "speaker": "deniz",
+          "expression": "smirk",
+          "text": "I'll accept the habit. Leave the source to you two."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "skepticism",
+              "op": ">=",
+              "value": 50
+            }
+          ],
+          "speaker": "deniz",
+          "expression": "impressed",
+          "text": "At least one of us here believes in a control sample."
+        },
+        {
+          "type": "narration",
+          "text": "The plan is simple. Idris will be in the workshop when Haluk arrives. Deniz will film. Aylin will wait in the loft above the racks, silent as the girl by the river."
+        },
+        {
+          "type": "choice",
+          "prompt": "Idris will be the one standing there, suspected. How do you ask him?",
+          "options": [
+            {
+              "text": "'You can say no. It will be uncomfortable. Will you stand there?'",
+              "add": {
+                "respect": 3,
+                "bond_idris": 2
+              },
+              "goto": "s16_stakeout"
+            },
+            {
+              "text": "'You have to. You're the only way this works.'",
+              "add": {
+                "respect": -3,
+                "bond_idris": -2,
+                "skepticism": 1
+              },
+              "goto": "s16_stakeout"
+            }
+          ]
+        }
+      ]
+    },
+    "s15b_plan_alone": {
+      "chapter": 4,
+      "background": "library_night_planning",
+      "music": "plan_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "You sit in the dark reading room and say the only words that seem exactly right: My Lord, I am in need of whatever good You send down to me."
+        },
+        {
+          "type": "narration",
+          "text": "The calm that follows isn't an answer. It's the room making space for one. You return the page to the third rack, between the green sheets, exactly as you found it."
+        },
+        {
+          "type": "narration",
+          "text": "You send Deniz one line: 'Be at the workshop at nine. Film everything. Don't ask why.' His reply: 'Unorthodox. Fine.'"
+        },
+        {
+          "type": "thought",
+          "text": "I haven't told Idris. He'll walk in unwarned, like the bait he's about to become. That's a debt I'll owe him."
+        },
+        {
+          "type": "effects",
+          "add": {
+            "respect": -2,
+            "bond_idris": -1
+          }
+        },
+        {
+          "type": "goto",
+          "scene": "s16_stakeout"
+        }
+      ]
+    },
+    "s_rush": {
+      "chapter": 4,
+      "background": "police_station",
+      "music": "tension_theme",
+      "steps": [
+        {
+          "type": "narration",
+          "text": "11 p.m. A bored desk officer logs the page as 'item found by conservator'. Aylin signs three forms and walks out feeling heroic and strangely exposed."
+        },
+        {
+          "type": "narration",
+          "text": "By morning, a rumour has reached Haluk. He is waiting in the lobby, wounded and gentle."
+        },
+        {
+          "type": "dialogue",
+          "speaker": "haluk",
+          "expression": "warm",
+          "text": "My dear Aylin. The only person who had access to the register, and the original page turns up in her hands. You see how it looks, don't you? I'm sure there's an explanation."
+        },
+        {
+          "type": "dialogue",
+          "if": [
+            {
+              "var": "respect",
+              "op": ">=",
+              "value": 40
+            },
+            {
+              "var": "bond_deniz",
+              "op": ">=",
+              "value": 2
+            }
+          ],
+          "speaker": "deniz",
+          "expression": "serious",
+          "text": "I've watched her test the paper with my own lamp. The page is wrong, not her. Haluk, how do you know she found it 'in her hands'? Nobody told you that."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "respect",
+              "op": ">=",
+              "value": 40
+            },
+            {
+              "var": "bond_deniz",
+              "op": ">=",
+              "value": 2
+            }
+          ],
+          "text": "A small crack in a smooth voice. Deniz notices. So does Aylin."
+        },
+        {
+          "type": "narration",
+          "if": [
+            {
+              "var": "respect",
+              "op": "<",
+              "value": 40
+            }
+          ],
+          "text": "Nobody speaks up for her. She realises she has built no one to speak."
+        },
+        {
+          "type": "branch",
+          "cases": [
+            {
+              "if": [
+                {
+                  "var": "respect",
+                  "op": ">=",
+                  "value": 40
+                },
+                {
+                  "var": "bond_deniz",
+                  "op": ">=",
+                  "value": 2
+                }
+              ],
+              "goto": "s15a_plan_team"
+            }
+          ],
+          "else": "end_appeal"
+        }
+      ]
+    }
+  }
+}
